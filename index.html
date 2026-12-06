@@ -1,0 +1,580 @@
+<!doctype html>
+<html lang="en" data-theme="night">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Remedies In-Depth — the course by topic</title>
+<meta name="description" content="A private study site for the Remedies In-Depth course, organised by topic.">
+<meta name="theme-color" content="#14162a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{
+  --u:8px; --maxw:1120px; --read:72ch;
+  --serif:"Iowan Old Style","Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+  --sans:"Segoe UI Variable","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  --deva:"Tiro Devanagari Sanskrit","Nirmala UI","Noto Serif Devanagari","Kohinoor Devanagari","Mangal",serif;
+  --mono:ui-monospace,"Cascadia Mono",Consolas,monospace;
+  --sun:#b8352c; --moon:#d9d3c6; --mars:#e0553d; --mercury:#3e9e63; --jupiter:#e2b02a; --venus:#efe6f5; --saturn:#4a5fae; --rahu:#7d8392; --ketu:#b38b66;
+}
+[data-theme=night]{
+  --bg:#14162a; --bg2:#191c33; --card:#1f2340; --card2:#262b4d; --ink:#ece5d6; --mute:#b4ad9f; --faint:#8d8778;
+  --line:rgba(236,229,214,.13); --line2:rgba(236,229,214,.24);
+  --gold:#e6a23c; --madder:#ef8a68; --link:#f2c27b; --linkh:#ffd99b; --chip:#2c3158; --hi:rgba(230,162,60,.16); --shadow:0 1px 0 rgba(255,255,255,.04) inset,0 10px 30px rgba(0,0,0,.28);
+  --star:rgba(236,229,214,.05);
+}
+[data-theme=day]{
+  --bg:#f4eee2; --bg2:#efe7d7; --card:#fffaf0; --card2:#f7f0e2; --ink:#221e19; --mute:#5b5348; --faint:#7a7163;
+  --line:rgba(34,30,25,.13); --line2:rgba(34,30,25,.25);
+  --gold:#9a5a0a; --madder:#a33a22; --link:#8a3d12; --linkh:#5e2507; --chip:#efe3cf; --hi:rgba(154,90,10,.12); --shadow:0 1px 0 rgba(255,255,255,.6) inset,0 6px 20px rgba(80,55,20,.10);
+  --star:rgba(34,30,25,.035);
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.62 var(--sans);
+  background-image:radial-gradient(var(--star) 1px,transparent 1.2px),radial-gradient(var(--star) 1px,transparent 1.2px);
+  background-size:46px 46px,46px 46px;background-position:0 0,23px 23px}
+a{color:var(--link);text-decoration-thickness:1px;text-underline-offset:2px}
+a:hover{color:var(--linkh)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:4px}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:600;line-height:1.22;letter-spacing:.005em;margin:1.4em 0 .5em}
+h1{font-size:clamp(1.8rem,1.2rem + 2.2vw,2.7rem);margin-top:.2em}
+h2{font-size:1.45rem} h3{font-size:1.15rem} h4{font-size:1rem}
+p{margin:.55em 0} ul,ol{padding-left:1.25em} li{margin:.28em 0}
+strong{color:var(--ink);font-weight:650}
+table{border-collapse:collapse;width:100%;font-size:.9rem;margin:.8em 0}
+th,td{border:1px solid var(--line);padding:.42em .6em;vertical-align:top;text-align:left}
+th{background:var(--card2);font-weight:600;position:sticky;top:64px;z-index:1}
+code{font:.86em var(--mono);background:var(--chip);padding:.05em .35em;border-radius:4px}
+blockquote{margin:.6em 0;padding:.4em .9em;border-left:3px solid var(--gold);background:var(--hi);border-radius:0 6px 6px 0}
+.dv{font-family:var(--deva);font-size:1.12em;line-height:1.75}
+.muted{color:var(--mute)} .faint{color:var(--faint)} .small{font-size:.86rem}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* ---------- top bar ---------- */
+header.bar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar .in{max-width:var(--maxw);margin:0 auto;padding:10px 18px;display:flex;align-items:center;gap:14px;min-height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-family:var(--serif);font-size:1.12rem;white-space:nowrap}
+.brand svg{flex:none}
+.brand small{display:block;font:500 .7rem/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+nav.main{display:flex;gap:2px;margin-left:auto;flex-wrap:wrap}
+nav.main a{color:var(--mute);text-decoration:none;padding:7px 11px;border-radius:8px;font-size:.92rem}
+nav.main a:hover{color:var(--ink);background:var(--hi)}
+nav.main a[aria-current=page]{color:var(--ink);background:var(--chip)}
+.ib{background:none;border:1px solid var(--line);color:var(--ink);border-radius:9px;height:38px;min-width:38px;display:inline-grid;place-items:center;cursor:pointer;font:inherit}
+.ib:hover{border-color:var(--line2);background:var(--hi)}
+#menuBtn{display:none}
+@media (max-width:900px){
+  nav.main{display:none;position:absolute;left:0;right:0;top:100%;background:var(--bg);border-bottom:1px solid var(--line);flex-direction:column;padding:8px 12px 14px}
+  nav.main.open{display:flex} nav.main a{padding:11px 12px;font-size:1rem}
+  #menuBtn{display:inline-grid;margin-left:auto}
+  th{top:0}
+}
+main{max-width:var(--maxw);margin:0 auto;padding:22px 18px 80px;min-height:70vh}
+.crumbs{font-size:.84rem;color:var(--faint);margin-bottom:6px}
+.crumbs a{color:var(--mute);text-decoration:none} .crumbs a:hover{text-decoration:underline}
+footer{border-top:1px solid var(--line);color:var(--faint);font-size:.82rem}
+footer .in{max-width:var(--maxw);margin:0 auto;padding:18px}
+
+/* ---------- cards & chips ---------- */
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;box-shadow:var(--shadow)}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.g3{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.g9{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+a.tile{display:block;text-decoration:none;color:var(--ink);transition:transform .15s,border-color .15s}
+a.tile:hover{transform:translateY(-2px);border-color:var(--line2)}
+.tile h3{margin:.1em 0 .3em;font-size:1.06rem} .tile p{margin:0;color:var(--mute);font-size:.9rem}
+.k{font:600 .72rem/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.chip{display:inline-flex;align-items:center;gap:5px;font-size:.76rem;line-height:1;padding:5px 8px;border-radius:999px;background:var(--chip);color:var(--ink);text-decoration:none;white-space:nowrap;border:1px solid transparent}
+a.chip:hover{border-color:var(--line2)}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.role{font:650 .68rem/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;padding:4px 7px;border-radius:5px;border:1px solid var(--line2);color:var(--mute)}
+.role.Introduction{color:var(--gold);border-color:color-mix(in srgb,var(--gold) 60%,transparent)}
+.role.New{color:var(--link)} .role.Advanced{color:var(--madder);border-color:color-mix(in srgb,var(--madder) 55%,transparent)}
+.role.Correction{background:var(--madder);color:var(--bg);border-color:var(--madder)} .role.Example{color:var(--mercury)}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none;box-shadow:0 0 0 1px var(--line2)}
+
+/* ---------- prose ---------- */
+.prose{max-width:var(--read)} .prose.wide{max-width:none}
+.prose a.ct,.prose a.cp,.prose a.cs{white-space:nowrap}
+.prose table{display:block;overflow-x:auto}
+.lede{font-size:1.08rem;color:var(--mute);max-width:var(--read)}
+details.sec{border:1px solid var(--line);border-radius:12px;background:var(--card);margin:10px 0}
+details.sec>summary{cursor:pointer;padding:12px 16px;list-style:none;display:flex;gap:10px;align-items:baseline}
+details.sec>summary::-webkit-details-marker{display:none}
+details.sec>summary::before{content:"›";color:var(--gold);font-weight:700;transition:transform .15s;display:inline-block}
+details.sec[open]>summary::before{transform:rotate(90deg)}
+details.sec>.body{padding:0 18px 14px;border-top:1px solid var(--line)}
+.secx{scroll-margin-top:90px;border-top:1px solid var(--line);padding-top:6px;margin-top:22px}
+.secx h3 .tm{font:500 .8rem var(--mono);color:var(--gold);margin-right:8px}
+.flash{animation:flash 2.4s ease-out}
+@keyframes flash{0%{background:var(--hi)}100%{background:transparent}}
+
+/* ---------- topic timeline ---------- */
+.strip{display:grid;grid-template-columns:repeat(19,1fr);gap:3px;margin:14px 0 4px;max-width:720px}
+.strip a,.strip span{height:30px;border-radius:5px;background:var(--chip);display:grid;place-items:center;font:600 .62rem/1 var(--sans);color:var(--faint);text-decoration:none}
+.strip a.on{background:var(--gold);color:#1b1407}
+.strip .gapc{grid-column:span 1}
+.stripk{display:flex;justify-content:space-between;max-width:720px;font-size:.72rem;color:var(--faint)}
+.tl{position:relative;margin:18px 0 0;padding-left:28px}
+.tl::before{content:"";position:absolute;left:9px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--gold),var(--line))}
+.occ{position:relative;margin:0 0 14px;scroll-margin-top:84px}
+.occ::before{content:"";position:absolute;left:-24px;top:16px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--gold)}
+.occ .card{padding:14px 16px}
+.occ .head{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:6px}
+.occ .src{font-weight:650;text-decoration:none}
+.occ .adds{margin:.2em 0 .5em}
+.occ .acts{display:flex;gap:8px;flex-wrap:wrap}
+.btn{font:inherit;font-size:.84rem;background:var(--chip);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px 10px;cursor:pointer;text-decoration:none;display:inline-flex;gap:6px;align-items:center}
+.btn:hover{border-color:var(--line2);color:var(--ink)}
+.btn.pri{background:var(--gold);color:#1b1407;border-color:var(--gold);font-weight:650}
+.notes{margin-top:10px;padding:12px 14px;border-radius:10px;background:var(--bg2);border:1px dashed var(--line2)}
+.syn{border-left:3px solid var(--gold);padding-left:16px}
+.syn h3{margin-top:1em}
+
+/* ---------- planets ---------- */
+.pl{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.pl .disc{width:44px;height:44px;border-radius:50%;box-shadow:inset -6px -8px 14px rgba(0,0,0,.35),0 0 0 1px var(--line2)}
+dl.kv{display:grid;grid-template-columns:minmax(160px,240px) 1fr;gap:0;margin:0;border-top:1px solid var(--line)}
+dl.kv dt,dl.kv dd{margin:0;padding:9px 10px;border-bottom:1px solid var(--line)}
+dl.kv dt{color:var(--mute);font-size:.88rem}
+@media (max-width:640px){dl.kv{grid-template-columns:1fr} dl.kv dt{border-bottom:0;padding-bottom:0;font-weight:600}}
+
+/* ---------- mantras ---------- */
+.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 16px}
+input[type=search],input[type=password],input[type=text],select{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line2);border-radius:9px;padding:9px 12px;min-height:42px}
+input[type=search]{min-width:min(100%,320px)}
+.mn{padding:14px 16px}
+.mn .dvb{font-family:var(--deva);font-size:1.28rem;line-height:1.8;margin:.25em 0}
+.mn .ia{font-style:italic;color:var(--mute)}
+.mn .meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:.8rem;color:var(--faint);margin-bottom:4px}
+
+/* ---------- transcript ---------- */
+.tw{display:grid;grid-template-columns:92px 1fr;gap:10px;padding:10px 8px;border-bottom:1px solid var(--line)}
+.tw.here{background:var(--hi);border-radius:8px}
+.tw .t{font:500 .8rem var(--mono);color:var(--gold)}
+.tw .en{color:var(--mute);margin-top:4px;font-size:.93rem}
+.tw .lg{font:600 .66rem var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
+
+/* ---------- home ---------- */
+.hero{display:grid;grid-template-columns:1.25fr .75fr;gap:28px;align-items:center;margin:8px 0 24px}
+@media (max-width:820px){.hero{grid-template-columns:1fr}.hero .emb{display:none}}
+.stats{display:flex;flex-wrap:wrap;gap:22px;margin:14px 0 4px}
+.stats b{display:block;font:600 1.5rem var(--serif);color:var(--gold)}
+.stats span{font-size:.8rem;color:var(--mute)}
+.course{display:grid;grid-template-columns:repeat(13,1fr);gap:4px;margin:10px 0}
+.course a{display:block;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 6px;font-size:.72rem;line-height:1.25;min-height:84px}
+.course a b{display:block;color:var(--gold);font-size:.8rem}
+@media (max-width:820px){.course{grid-template-columns:repeat(4,1fr)}}
+
+/* ---------- search ---------- */
+.hit{padding:12px 4px;border-bottom:1px solid var(--line)}
+.hit a{font-weight:600;text-decoration:none}
+.hit .sn{color:var(--mute);font-size:.92rem;margin-top:2px}
+mark{background:var(--hi);color:var(--ink);border-radius:3px;padding:0 2px}
+
+/* ---------- lock ---------- */
+#lock{min-height:100vh;display:grid;place-items:center;padding:24px}
+#lock .box{max-width:440px;width:100%;text-align:center}
+#lock h1{font-size:2rem;margin:.6em 0 .2em}
+#lock form{display:grid;gap:10px;margin-top:22px;text-align:left}
+#lock .err{color:var(--madder);min-height:1.4em;font-size:.9rem}
+#lock label.cb{display:flex;gap:8px;align-items:center;font-size:.9rem;color:var(--mute)}
+.spin{display:inline-block;width:14px;height:14px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:sp .8s linear infinite;vertical-align:-2px}
+@keyframes sp{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
+@media print{header.bar,footer,.acts,.filters{display:none}body{background:#fff;color:#000}}
+</style>
+</head>
+<body>
+<div id="lock" hidden>
+  <div class="box">
+    <svg width="92" height="92" viewBox="0 0 120 120" aria-hidden="true" id="lockEmb"></svg>
+    <h1>Remedies In-Depth</h1>
+    <p class="muted">The course by Shubham Alock Singh, organised by topic — every class and every PDF lined up on the same subject.</p>
+    <form id="lockForm" autocomplete="off">
+      <label for="pw" class="small muted">Passphrase</label>
+      <input id="pw" type="password" autocomplete="current-password" required autofocus>
+      <label class="cb"><input type="checkbox" id="rem" checked> Remember on this device</label>
+      <button class="btn pri" type="submit" id="unlockBtn" style="justify-content:center;padding:11px">Open</button>
+      <div class="err" id="lockErr" role="alert" aria-live="assertive"></div>
+    </form>
+    <p class="faint small">The course material is encrypted. It is opened in this browser only.</p>
+  </div>
+</div>
+
+<div id="app" hidden>
+<header class="bar"><div class="in">
+  <a class="brand" href="#/"><svg width="34" height="34" viewBox="0 0 120 120" aria-hidden="true" id="brandEmb"></svg><span><small>Remedies In-Depth</small>The course by topic</span></a>
+  <button class="ib" id="menuBtn" aria-label="Menu" aria-expanded="false">☰</button>
+  <nav class="main" id="nav" aria-label="Main">
+    <a href="#/topics">Topics</a><a href="#/planets">Planets</a><a href="#/ref">Tables</a><a href="#/mantras">Mantras</a>
+    <a href="#/sources">Classes &amp; PDFs</a><a href="#/issues">Open questions</a><a href="#/glossary">Glossary</a><a href="#/search" aria-label="Search">Search</a>
+  </nav>
+  <button class="ib" id="themeBtn" aria-label="Switch between night and day">◐</button>
+</div></header>
+<main id="view" tabindex="-1"></main>
+<footer><div class="in" id="foot"></div></footer>
+</div>
+
+<script>
+"use strict";
+/* =========================================================== helpers */
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fold=s=>String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+const strip=h=>String(h||"").replace(/<[^>]+>/g," ").replace(/&nbsp;/g," ").replace(/&amp;/g,"&").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&quot;/g,'"').replace(/\s+/g," ").trim();
+const hms=s=>{s=Math.round(s);const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return `${String(h).padStart(2,"0")}:${String(m).padStart(2,"0")}:${String(x).padStart(2,"0")}`};
+const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const ub64=a=>btoa(String.fromCharCode(...new Uint8Array(a)));
+const PCOL={Sun:"var(--sun)",Moon:"var(--moon)",Mars:"var(--mars)",Mercury:"var(--mercury)",Jupiter:"var(--jupiter)",Venus:"var(--venus)",Saturn:"var(--saturn)",Rahu:"var(--rahu)",Ketu:"var(--ketu)"};
+const PSK={Sun:"Sūrya",Moon:"Candra",Mars:"Maṅgala",Mercury:"Budha",Jupiter:"Guru",Venus:"Śukra",Saturn:"Śani",Rahu:"Rāhu",Ketu:"Ketu"};
+
+/* navagraha emblem: a 3×3 grid of planets around the Sun (decorative) */
+function emblem(svg){
+  const L=[["Mercury","Jupiter","Venus"],["Mars","Sun","Moon"],["Ketu","Saturn","Rahu"]];
+  let s=`<rect x="4" y="4" width="112" height="112" rx="18" fill="none" stroke="currentColor" stroke-opacity=".35"/>`;
+  L.forEach((row,r)=>row.forEach((p,c)=>{const x=24+c*36,y=24+r*36,R=p==="Sun"?13:9;
+    s+=`<circle cx="${x}" cy="${y}" r="${R}" fill="${PCOL[p]}"${p==="Sun"?' stroke="#e6a23c" stroke-width="2"':''}/>`}));
+  svg.innerHTML=s; svg.style.color="var(--gold)";
+}
+
+/* =========================================================== decryption */
+const STORE="remedies.key.v1", THEME="remedies.theme";
+let D=null, FILE=null;
+async function loadFile(){ if(FILE) return FILE; const r=await fetch("data.enc.json",{cache:"no-cache"}); if(!r.ok) throw new Error("Could not load the data file ("+r.status+")."); return FILE=await r.json(); }
+async function deriveKey(pw,f){
+  const base=await crypto.subtle.importKey("raw",new TextEncoder().encode(pw),"PBKDF2",false,["deriveKey"]);
+  return crypto.subtle.deriveKey({name:"PBKDF2",salt:b64(f.salt),iterations:f.iter,hash:"SHA-256"},base,{name:"AES-GCM",length:256},true,["decrypt"]);
+}
+async function openWith(key,f){
+  const plain=await crypto.subtle.decrypt({name:"AES-GCM",iv:b64(f.iv)},key,b64(f.data));
+  const ds=new Blob([plain]).stream().pipeThrough(new DecompressionStream("gzip"));
+  return JSON.parse(await new Response(ds).text());
+}
+async function tryStored(){
+  const st=JSON.parse(localStorage.getItem(STORE)||"null"); if(!st) return false;
+  const f=await loadFile(); if(st.salt!==f.salt) return false;
+  try{ const key=await crypto.subtle.importKey("raw",b64(st.k),{name:"AES-GCM"},false,["decrypt"]); D=await openWith(key,f); return true; }
+  catch(e){ localStorage.removeItem(STORE); return false; }
+}
+async function unlock(ev){
+  ev.preventDefault(); const btn=$("#unlockBtn"), err=$("#lockErr"); err.textContent="";
+  btn.disabled=true; btn.innerHTML='<span class="spin"></span>&nbsp;Opening…';
+  try{
+    const f=await loadFile(); const key=await deriveKey($("#pw").value.trim(),f);
+    try{ D=await openWith(key,f); }catch(e){ throw new Error("That passphrase did not open it."); }
+    if($("#rem").checked) localStorage.setItem(STORE,JSON.stringify({salt:f.salt,k:ub64(await crypto.subtle.exportKey("raw",key))}));
+    start();
+  }catch(e){ err.textContent=e.message; btn.disabled=false; btn.textContent="Open"; $("#pw").select(); }
+}
+
+/* =========================================================== indexes */
+let IDX={};
+function buildIdx(){
+  IDX.cls=Object.fromEntries(D.classes.map(c=>[c.id,c])); IDX.pdf=Object.fromEntries(D.pdfs.map(p=>[p.id,p]));
+  IDX.src={...IDX.cls,...IDX.pdf}; IDX.order=[...D.classes.map(c=>c.id),...D.pdfs.map(p=>p.id)];
+  IDX.topic=Object.fromEntries(D.topics.map(t=>[t.id,t]));
+  IDX.cats=[...new Set(D.topics.map(t=>t.c))];
+  IDX.secOfTopic={}; D.topics.forEach(t=>t.o.forEach(o=>{if(o.sid)(IDX.secOfTopic[o.sid]??=new Set()).add(t.id)}));
+}
+const srcLabel=id=>IDX.cls[id]?`Class ${id.slice(1)}`:id;
+const srcTitle=id=>(IDX.src[id]||{}).title||id;
+function secAt(cid,t){ const c=IDX.cls[cid]; if(!c) return null; let best=null;
+  for(const sid of c.secs){const s=D.sections[sid]; if(t>=s.a-5&&t<=s.b+5){best=sid;break}} return best; }
+
+/* =========================================================== router */
+const routes=[];
+const on=(re,fn)=>routes.push([re,fn]);
+function go(){
+  const h=decodeURIComponent(location.hash.slice(1)||"/"); const [path,qs]=h.split("?");
+  const q=new URLSearchParams(qs||"");
+  for(const [re,fn] of routes){const m=path.match(re); if(m){ const v=$("#view"); v.innerHTML=fn(...m.slice(1),q)||""; after(v,path); return; }}
+  $("#view").innerHTML=`<h1>Not found</h1><p><a href="#/">Back to the start</a></p>`;
+}
+const NAVMAP=[["/topic","#/topics"],["/planet","#/planets"],["/ref","#/ref"],["/mantras","#/mantras"],["/src","#/sources"],["/sources","#/sources"],["/t/","#/sources"],["/tr/","#/sources"],["/p/","#/sources"],["/map","#/sources"],["/about","#/sources"],["/issues","#/issues"],["/gaps","#/issues"],["/glossary","#/glossary"],["/search","#/search"]];
+function after(v,path){
+  const hit=(NAVMAP.find(([p])=>path.startsWith(p))||[])[1];
+  $$("nav.main a").forEach(a=>{ if(a.getAttribute("href")===hit) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); });
+  $("#nav").classList.remove("open"); $("#menuBtn").setAttribute("aria-expanded","false");
+  hooks.forEach(f=>f()); hooks=[];
+  const tgt=PENDING_SCROLL; PENDING_SCROLL=null;
+  if(tgt){ const el=document.getElementById(tgt); if(el){ if(el.tagName==="DETAILS") el.open=true; el.scrollIntoView({block:"start"}); el.classList.add("flash"); return; } }
+  window.scrollTo(0,0); v.focus({preventScroll:true});
+}
+let PENDING_SCROLL=null, hooks=[];
+const crumbs=(...a)=>`<div class="crumbs">${a.map(([t,h])=>h?`<a href="${h}">${esc(t)}</a>`:esc(t)).join(" / ")}</div>`;
+
+/* =========================================================== home */
+on(/^\/?$/,()=>{
+  const nOcc=D.topics.reduce((a,t)=>a+t.o.length,0);
+  return `<section class="hero"><div>
+    <div class="k">Shubham Alock Singh · April–July 2023</div>
+    <h1>Remedies In-Depth, by topic</h1>
+    <p class="lede">Thirteen classes and six PDFs, regrouped so that each subject sits in one place. Open a topic and you see what the course teaches about it, then every class and PDF that touches it, in the order it was taught, with the notes and the moment in the recording behind each point.</p>
+    <div class="stats"><div><b>${D.topics.length}</b><span>topics</span></div><div><b>${nOcc}</b><span>places they are taught</span></div><div><b>13</b><span>classes · 32 h</span></div><div><b>690</b><span>PDF pages</span></div><div><b>${D.ref.mantras.length}</b><span>mantras</span></div></div>
+    <p style="margin-top:18px"><a class="btn pri" href="#/topics">Browse topics</a> <a class="btn" href="#/search">Search everything</a></p>
+  </div><div class="emb" style="justify-self:center"><svg width="230" height="230" viewBox="0 0 120 120" aria-hidden="true" id="heroEmb"></svg></div></section>
+  <h2>Start here</h2>
+  <div class="grid g3">
+    ${tile("#/topics","Topics","Gemstones, mantras, vratas, bādhā, marriage… — each with every class lined up.")}
+    ${tile("#/planets","The nine planets","Everything for one planet on one page: counts, mantras, gems, donations, deities, vratas.")}
+    ${tile("#/ref","Reference tables","Tithi, nakṣatra, yoga, karaṇa and weekday remedies; vratas; temples by rāśi; how long to continue.")}
+    ${tile("#/mantras","Mantras",`${D.ref.mantras.length} mantras — printed ones in Devanagari and IAST, spoken ones as heard.`)}
+    ${tile("#/sources","Classes & PDFs","Read any class or PDF in its own order, with the transcript one tap away.")}
+    ${tile("#/issues","Open questions","Where the sources disagree, what is missing, what was promised and not delivered.")}
+  </div>
+  <h2>The course as it was taught</h2>
+  <div class="course">${D.classes.map(c=>`<a href="#/src/${c.id}"><b>${srcLabel(c.id)}</b>${esc(c.title)}<div class="faint" style="margin-top:4px">${fmtDate(c.date)}</div></a>`).join("")}</div>
+  <p class="small faint">Class 10 Part 2 is not among the recordings. <a href="#/issues">Why that matters</a>.</p>`;
+});
+const tile=(h,t,p)=>`<a class="card tile" href="${h}"><h3>${t}</h3><p>${p}</p></a>`;
+const fmtDate=d=>new Date(d+"T12:00:00").toLocaleDateString("en-GB",{day:"numeric",month:"short"});
+
+/* =========================================================== topics */
+on(/^\/topics$/,()=>`${crumbs(["Start","#/"],["Topics"])}<h1>Topics</h1>
+  <p class="lede">Each topic gathers every place the course deals with it. The bar under a topic shows where: the 13 classes, then the 6 PDFs.</p>
+  ${IDX.cats.map(c=>`<h2>${esc(c)}</h2><div class="grid g2">${D.topics.filter(t=>t.c===c).map(t=>`<a class="card tile" href="#/topic/${t.id}">
+    <div class="k">${t.id} · ${t.o.length} places</div><h3>${esc(t.n)}</h3>${strip9(t)}</a>`).join("")}</div>`).join("")}`);
+function strip9(t){ const have=new Set(t.o.map(o=>o.s));
+  return `<div class="strip" style="height:12px;margin:8px 0 0">${IDX.order.map(s=>`<span title="${esc(srcLabel(s))}" style="height:12px;${have.has(s)?"background:var(--gold)":""}"></span>`).join("")}</div>`; }
+
+on(/^\/topic\/(T\d+)$/,(id)=>{
+  const t=IDX.topic[id]; if(!t) return "<h1>Unknown topic</h1>";
+  const have={}; t.o.forEach((o,i)=>{(have[o.s]??=i)});
+  const syn=t.syn.map(n=>D.master[n]).filter(Boolean);
+  const sameCat=D.topics.filter(x=>x.c===t.c), k=sameCat.indexOf(t);
+  return `${crumbs(["Start","#/"],["Topics","#/topics"],[t.c])}
+  <div class="k">${t.id} · ${esc(t.c)}</div><h1>${esc(t.n)}</h1>
+  <div class="strip" role="list" aria-label="Where this topic is taught">${IDX.order.map(s=>have[s]!==undefined
+      ?`<a role="listitem" class="on" href="#/topic/${id}?o=${have[s]}" title="${esc(srcLabel(s)+" — "+srcTitle(s))}">${SHORT(s)}</a>`
+      :`<span role="listitem" title="${esc(srcLabel(s))} — not here">${SHORT(s)}</span>`).join("")}</div>
+  <div class="stripk"><span>Classes 1 → 11</span><span>PDFs</span></div>
+  ${syn.length?`<h2>What the course teaches</h2><div class="prose syn">${syn.map(m=>`<h3>${esc(m.t)}</h3>${m.h}`).join("")}</div>`:""}
+  ${t.ref.length||t.vk?`<h2>Tables for this topic</h2>${refInline(t)}`:""}
+  <h2>Across the course <span class="muted small">— ${t.o.length} places, in the order taught</span></h2>
+  <div class="tl">${t.o.map((o,i)=>occCard(o,i,id)).join("")}</div>
+  <p style="margin-top:26px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap">
+   ${k>0?`<a class="btn" href="#/topic/${sameCat[k-1].id}">← ${esc(sameCat[k-1].n)}</a>`:"<span></span>"}
+   ${k<sameCat.length-1?`<a class="btn" href="#/topic/${sameCat[k+1].id}">${esc(sameCat[k+1].n)} →</a>`:""}</p>`;
+});
+function occCard(o,i,tid){
+  const isC=!!IDX.cls[o.s], s=IDX.src[o.s]||{};
+  const when=isC?fmtDate(s.date)+" 2023":(s.date||"");
+  const loc=isC&&o.at!=null?`<a class="btn" href="#/t/${o.s}/${o.at}">▶ ${hms(o.at)} — transcript</a>`:(o.at!=null&&!isC?`<a class="btn" href="#/p/${o.s}/${o.at}">Page ${o.at}</a>`:"");
+  const sec=o.sid?D.sections[o.sid]:null;
+  return `<div class="occ" id="o${i}"><div class="card">
+   <div class="head"><a class="src" href="#/src/${o.s}">${esc(srcLabel(o.s))}</a><span class="muted small">${esc(srcTitle(o.s))} · ${esc(when)}</span><span class="role ${esc(o.r.split(" ")[0])}">${esc(o.r)}</span>${!o.sid&&o.l?`<span class="faint small">${esc(o.l)}</span>`:""}</div>
+   <div class="adds">${o.a}</div>
+   <div class="acts">${sec?`<button class="btn" data-sec="${esc(o.sid)}" aria-expanded="false">Read the notes${sec.t?": "+esc(trunc(sec.t,60)):""}</button>`:""}${loc}</div>
+   <div class="notes prose" hidden></div></div></div>`;
+}
+const SHORT=s=>({"P-GRAHA":"Gr","P-MANTRA":"Ma","P-STOTRA":"St","P-PARASHARA":"Pa","P-VRATA":"Vr","P-TEMPLE":"Te"})[s]||s.slice(1);
+const trunc=(s,n)=>s.length>n?s.slice(0,n-1)+"…":s;
+document.addEventListener("click",e=>{
+  const b=e.target.closest("button[data-sec]"); if(!b) return;
+  const box=b.closest(".card").querySelector(".notes"); const open=box.hidden;
+  if(open&&!box.innerHTML){ const s=D.sections[b.dataset.sec]; box.innerHTML=(s.a!=null?`<div class="k" style="margin-bottom:6px">${hms(s.a)}–${hms(s.b)} · ${esc(s.t)}</div>`:`<div class="k" style="margin-bottom:6px">Page ${s.p}${s.t?" · "+esc(s.t):""}</div>`)+s.h; }
+  b.dataset.lab??=b.textContent; box.hidden=!open; b.setAttribute("aria-expanded",String(open)); b.textContent=open?"Hide the notes":b.dataset.lab;
+});
+
+/* =========================================================== reference tables */
+const TBL={
+ tithi:{t:"Tithi",h:["Tithi","Group","Deity","Substitute","Food vrata","Result"],src:"[C7 · 00:24:34–00:47:47]; [C8 · 00:07:21]; P-VRATA p.60"},
+ nakshatra:{t:"Nakṣatra",h:["Nakṣatra","Deity","Substitute","Tree"],src:"[C7 · 00:57:32–01:00:51]; P-VRATA p.62"},
+ yoga:{t:"Yoga",h:["#","Yoga","Nature","Deity","Substitute","Donation"],src:"[C7 · 01:15:34–01:24:14]; P-VRATA p.64"},
+ karana:{t:"Karaṇa",h:["Karaṇa","Kind","Deity","Substitute","Remedy / note"],src:"[C7 · 01:28:09–01:38:36]; P-VRATA pp.66–68"},
+ weekday:{t:"Weekday",h:["Weekday","Planet","Note"],src:"[C7 · 00:47:47–00:53:08]; [C1]"},
+ vratas:{t:"Vratas",h:["Vrata","Deity","When","Method","Duration","Purpose / result","Cautions","Sources"]},
+ rules:{t:"How long and how often",h:["Rule","Statement","Source"]},
+};
+function citeHtml(s){return s.replace(/\[(C\d+(?:\.\d)?) · ([^\]]+)\]/g,(m,c,r)=>`[<a href="#/src/${c}">${c}</a> · ${r.replace(/\d\d:\d\d:\d\d/g,t=>`<a href="#/t/${c}/${secs(t)}">${t}</a>`)}]`).replace(/(P-[A-Z]+) (pp?\.)(\d+)/g,(m,p,k,n)=>`<a href="#/p/${p}/${n}">${p} ${k}${n}</a>`)}
+const secs=t=>t.split(":").reduce((a,v)=>a*60+ +v,0);
+function table(key,rows){ const T=TBL[key]; rows=rows||D.ref[key];
+  return `<div style="overflow-x:auto"><table><thead><tr>${T.h.map(h=>`<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>${T.src?`<p class="small faint">Sources: ${citeHtml(T.src)}</p>`:""}`; }
+function refInline(t){
+  let h="";
+  for(const r of t.ref){
+    if(["tithi","nakshatra","yoga","karana","weekday","rules"].includes(r)) h+=`<h3>${TBL[r].t}</h3>`+table(r);
+    if(r==="matrix") h+=`<p>Planet by planet: ${D.ref.planets.map(p=>`<a class="chip" href="#/planet/${p}"><span class="dot" style="background:${PCOL[p]}"></span>${p}</a>`).join(" ")}</p>`;
+    if(r==="temples") h+=`<p><a class="btn" href="#/ref/temples">Temples by rāśi — all six sections</a></p>`;
+    if(r==="mantras") h+=`<p><a class="btn" href="#/mantras">Open the mantra list</a></p>`;
+  }
+  if(t.vk){ const re=new RegExp(t.vk,"i"); const rows=D.ref.vratas.filter(v=>re.test(strip(v[0]))||re.test(strip(v[1])));
+    if(rows.length) h+=`<h3>Vratas</h3>`+vrataCards(rows); }
+  return h;
+}
+function vrataCards(rows){return `<div class="grid g2">${rows.map(v=>`<div class="card"><h3 style="margin-top:0">${v[0]}</h3>
+  <p class="small muted">${v[1]} · ${v[2]}</p><p>${v[3]}</p><p class="small"><b>Duration:</b> ${v[4]}</p><p class="small"><b>Gives:</b> ${v[5]}</p>${v[6]?`<p class="small"><b>Cautions:</b> ${v[6]}</p>`:""}<p class="small faint">${v[7]}</p></div>`).join("")}</div>`}
+
+on(/^\/ref$/,()=>`${crumbs(["Start","#/"],["Tables"])}<h1>Reference tables</h1><p class="lede">The course's lists in one place. Every row carries its source; tap a time to hear it.</p>
+ <div class="grid g3">${[["planets","The nine planets","25 facts per planet"],["mantras","Mantras",D.ref.mantras.length+" mantras"],["tithi","Tithi","deities, food vratas, results"],["nakshatra","Nakṣatra","deities, substitutes, trees"],["yoga","Yoga","deities and donations"],["karana","Karaṇa","deities, Bhadrā/Viṣṭi"],["weekday","Weekday","planet and nature"],["vratas","Vratas",D.ref.vratas.length+" vratas"],["temples","Temples by rāśi","six sections × 12 signs + the rule"],["rules","How long, how often","duration and frequency rules"]]
+   .map(([k,t,p])=>tile(k==="planets"?"#/planets":k==="mantras"?"#/mantras":"#/ref/"+k,t,p)).join("")}</div>`);
+on(/^\/ref\/(tithi|nakshatra|yoga|karana|weekday|rules)$/,k=>`${crumbs(["Start","#/"],["Tables","#/ref"],[TBL[k].t])}<h1>${TBL[k].t}</h1>${table(k)}`);
+on(/^\/ref\/vratas$/,()=>`${crumbs(["Start","#/"],["Tables","#/ref"],["Vratas"])}<h1>Vratas</h1><div class="filters"><input type="search" id="vf" placeholder="Filter vratas…" aria-label="Filter vratas"></div><div id="vl">${vrataCards(D.ref.vratas)}</div>
+  <p class="small faint">Seasonal vratas printed in P-VRATA pp.125–151 are not taught in any class — see <a href="#/issues">Open questions</a>.</p>`);
+on(/^\/ref\/temples$/,()=>{
+  return `${crumbs(["Start","#/"],["Tables","#/ref"],["Temples by rāśi"])}<h1>Temples by rāśi</h1>
+  <blockquote><b>How to use these tables (taught in class, not printed):</b> ${D.ref.temple_rule}</blockquote>
+  <div class="filters"><select id="tsSign" aria-label="Sign"><option value="">All signs</option>${["Aries","Taurus","Gemini","Cancer","Leo","Virgo","Libra","Scorpio","Sagittarius","Capricorn","Aquarius","Pisces"].map(s=>`<option>${s}</option>`).join("")}</select></div>
+  <div id="tl">${templeTables("")}</div>
+  <p class="small">Explained in class: <a href="#/topic/T45">Temples and pilgrimage</a>.</p>`;
+});
+function templeTables(sign){const secs=[...new Set(D.ref.temples.map(r=>r[0]))];
+  return secs.map(s=>{const rows=D.ref.temples.filter(r=>r[0]===s&&(!sign||r[1]===sign)); return rows.length?`<h2>${esc(s)}</h2><div style="overflow-x:auto"><table><thead><tr><th>Rāśi</th><th>Temples (as printed)</th><th>Page</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${esc(r[1])}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join("")}</tbody></table></div>`:""}).join("")}
+document.addEventListener("change",e=>{ if(e.target.id==="tsSign") $("#tl").innerHTML=templeTables(e.target.value); });
+document.addEventListener("input",e=>{
+  if(e.target.id==="vf"){const q=fold(e.target.value); $("#vl").innerHTML=vrataCards(D.ref.vratas.filter(v=>fold(strip(v.join(" "))).includes(q)));}
+  if(e.target.id==="mq"||e.target.id==="mp"||e.target.id==="mt") renderMantras();
+});
+
+/* =========================================================== planets */
+on(/^\/planets$/,()=>`${crumbs(["Start","#/"],["Planets"])}<h1>The nine planets</h1><p class="lede">Everything the course gives for one planet on one page: japa counts, the mantras, gemstone and metal, colour, best day, donations, deities, vratas — with sources.</p>
+  <div class="grid g9">${D.ref.planets.map(p=>`<a class="card tile pl" href="#/planet/${p}"><span class="disc" style="background:${PCOL[p]}"></span><h3>${p}</h3><p>${PSK[p]}</p></a>`).join("")}</div>`);
+on(/^\/planet\/(\w+)$/,p=>{
+  if(!PCOL[p]) return "<h1>Unknown planet</h1>";
+  const ms=D.ref.mantras.filter(m=>m[1]===p);
+  const vr=D.ref.vratas.filter(v=>new RegExp("\\b"+p+"\\b|"+PSK[p],"i").test(strip(v[0]+" "+v[1])));
+  const i=D.ref.planets.indexOf(p), pr=D.ref.planets[(i+8)%9], nx=D.ref.planets[(i+1)%9];
+  return `${crumbs(["Start","#/"],["Planets","#/planets"],[p])}
+   <div style="display:flex;gap:16px;align-items:center"><span class="disc" style="width:58px;height:58px;border-radius:50%;background:${PCOL[p]};box-shadow:inset -7px -9px 16px rgba(0,0,0,.35),0 0 0 1px var(--line2)"></span><div><div class="k">${PSK[p]}</div><h1 style="margin:.1em 0">${p}</h1></div></div>
+   <h2>At a glance</h2><dl class="kv">${D.ref.matrix.map(([a,d])=>d[p]&&d[p]!=="—"?`<dt>${esc(a)}</dt><dd>${d[p]}</dd>`:"").join("")}</dl>
+   ${vr.length?`<h2>Vratas</h2>${vrataCards(vr)}`:""}
+   <h2>Mantras <span class="muted small">— ${ms.length}</span></h2>${ms.slice(0,400).map(mCard).join("")}
+   <p style="margin-top:24px;display:flex;justify-content:space-between"><a class="btn" href="#/planet/${pr}">← ${pr}</a><a class="btn" href="#/planet/${nx}">${nx} →</a></p>`;
+});
+
+/* =========================================================== mantras */
+function mCard(m){ const pr=m[6].startsWith("printed");
+  return `<div class="card mn" style="margin-bottom:10px"><div class="meta"><span>#${m[0]}</span>${m[1]?`<span class="chip">${PCOL[m[1]]?`<span class="dot" style="background:${PCOL[m[1]]}"></span>`:""}${esc(m[1])}</span>`:""}<span>${m[5]}</span><span class="role ${pr?"":"Advanced"}">${pr?"printed":"spoken — as heard"}</span></div>
+   ${pr&&m[3]?`<div class="dvb" lang="sa">${esc(m[3])}</div>`:""}<div class="ia">${esc(m[4])}</div><div class="small faint" style="margin-top:4px">${m[2]}</div></div>`; }
+on(/^\/mantras$/,()=>{ hooks.push(renderMantras);
+  const ps=[...new Set(D.ref.mantras.map(m=>m[1]).filter(Boolean))];
+  return `${crumbs(["Start","#/"],["Mantras"])}<h1>Mantras</h1><p class="lede">Printed mantras are given in Devanagari exactly as on the page, with the printed IAST. Spoken ones were heard in class and are written as heard — check them against a printed source before use. How to chant them: <a href="#/topic/T21">Mantra alchemy</a>, <a href="#/topic/T24">Nyāsa and viniyoga</a>.</p>
+  <div class="filters"><input type="search" id="mq" placeholder="Search mantras (IAST or Devanagari)…" aria-label="Search mantras">
+   <select id="mp" aria-label="Planet or deity"><option value="">All planets & deities</option>${ps.map(p=>`<option>${esc(p)}</option>`).join("")}</select>
+   <select id="mt" aria-label="Kind"><option value="">Printed and spoken</option><option value="printed">Printed (PDF)</option><option value="spoken">Spoken in class</option></select>
+   <span class="small faint" id="mc"></span></div><div id="ml"></div>`; });
+function renderMantras(){ const box=$("#ml"); if(!box) return; const q=fold($("#mq").value), p=$("#mp").value, t=$("#mt").value;
+  const rows=D.ref.mantras.filter(m=>(!p||m[1]===p)&&(!t||m[6].startsWith(t))&&(!q||fold(m[3]+" "+m[4]+" "+strip(m[2])).includes(q)));
+  $("#mc").textContent=rows.length+" shown"; box.innerHTML=rows.slice(0,250).map(mCard).join("")+(rows.length>250?`<p class="faint">Showing the first 250 — narrow the filter to see the rest.</p>`:""); }
+
+/* =========================================================== sources */
+on(/^\/sources$/,()=>`${crumbs(["Start","#/"],["Classes & PDFs"])}<h1>Classes and PDFs</h1><p class="lede">The sources in their own order. Each class opens as continuous notes; every time links to the transcript at that moment.</p>
+ <h2>Classes</h2><div class="grid g2">${D.classes.map(c=>`<a class="card tile" href="#/src/${c.id}"><div class="k">${srcLabel(c.id)} · ${fmtDate(c.date)} 2023</div><h3>${esc(c.title)}</h3><p>${c.secs.length} sections</p></a>`).join("")}</div>
+ <h2>PDFs</h2><div class="grid g2">${D.pdfs.map(p=>`<a class="card tile" href="#/src/${p.id}"><div class="k">${p.id} · ${esc(p.date)}</div><h3>${esc(p.title)}</h3><p>${p.pages_n} pages</p></a>`).join("")}</div>
+ <h2>About this site</h2><div class="grid g3">${tile("#/map","Course map","What each class and PDF covers, section by section.")}${tile("#/about","How it was made","Sources, labels, and the audit.")}</div>`);
+on(/^\/src\/(C[\d.]+)$/,cid=>{ const c=IDX.cls[cid]; if(!c) return "<h1>Unknown class</h1>";
+  const i=D.classes.indexOf(c), pr=D.classes[i-1], nx=D.classes[i+1];
+  return `${crumbs(["Start","#/"],["Classes & PDFs","#/sources"],[srcLabel(cid)])}<div class="k">${srcLabel(cid)} · ${fmtDate(c.date)} 2023</div><h1>${esc(c.title)}</h1>
+  <p><a class="btn" href="#/tr/${cid}">Full transcript</a></p>
+  <div class="prose">${c.head}</div>
+  <details class="sec"><summary><b>Contents</b> <span class="muted small">${c.secs.length} sections</span></summary><div class="body"><ol>${c.secs.map(sid=>{const s=D.sections[sid];return `<li><a href="#/src/${cid}?s=${encodeURIComponent(sid)}">${hms(s.a)} · ${esc(s.t)}</a></li>`}).join("")}</ol></div></details>
+  ${c.secs.map(sid=>secBlock(sid)).join("")}
+  ${c.tail?`<div class="prose secx">${c.tail}</div>`:""}
+  <p style="margin-top:26px;display:flex;justify-content:space-between">${pr?`<a class="btn" href="#/src/${pr.id}">← ${srcLabel(pr.id)}</a>`:"<span></span>"}${nx?`<a class="btn" href="#/src/${nx.id}">${srcLabel(nx.id)} →</a>`:""}</p>`;
+});
+function secBlock(sid){ const s=D.sections[sid]; const tp=[...(IDX.secOfTopic[sid]||[])];
+  return `<section class="secx prose wide" id="${esc(sid)}"><h3><a class="tm" href="#/t/${s.src}/${s.a}">${hms(s.a)}–${hms(s.b)}</a>${esc(s.t)}</h3>
+   ${tp.length?`<div class="chips" style="margin:-4px 0 8px">${tp.map(t=>`<a class="chip" href="#/topic/${t}">${esc(IDX.topic[t].n)}</a>`).join("")}</div>`:""}${s.h}</section>`; }
+on(/^\/src\/(P-[A-Z]+)$/,pid=>pdfView(pid));
+function pdfView(pid){ const p=IDX.pdf[pid]; if(!p) return "<h1>Unknown PDF</h1>";
+  return `${crumbs(["Start","#/"],["Classes & PDFs","#/sources"],[pid])}<div class="k">${pid} · ${esc(p.date)} · ${p.pages_n} pages</div><h1>${esc(p.title)}</h1>
+  <div class="prose">${p.head}</div>${p.extra.map(x=>`<details class="sec"><summary><b>${esc(x.t)}</b></summary><div class="body prose wide">${x.h}</div></details>`).join("")}
+  <div class="filters"><label class="small muted" for="pg">Go to page</label><input id="pg" type="text" inputmode="numeric" size="4" placeholder="${p.pages_n}" aria-label="Page number"><button class="btn" id="pgGo" data-pid="${pid}">Go</button></div>
+  ${p.pages.map(sid=>{const s=D.sections[sid]; const tp=[...(IDX.secOfTopic[sid]||[])];
+    return `<section class="secx prose wide" id="${esc(sid)}"><h3><span class="tm">p.${s.p}</span>${esc(s.t||"")}</h3>${tp.length?`<div class="chips" style="margin:-4px 0 8px">${tp.map(t=>`<a class="chip" href="#/topic/${t}">${esc(IDX.topic[t].n)}</a>`).join("")}</div>`:""}${s.h}</section>`}).join("")}`; }
+document.addEventListener("click",e=>{ const b=e.target.closest("#pgGo"); if(!b) return; const n=parseInt($("#pg").value,10); if(n) location.hash=`#/p/${b.dataset.pid}/${n}`; });
+on(/^\/p\/(P-[A-Z]+)\/(\d+)$/,(pid,n)=>{ PENDING_SCROLL=`${pid}#${+n}`; return pdfView(pid); });
+
+/* transcript around a moment */
+on(/^\/t\/(C[\d.]+)\/(\d+)$/,(cid,t)=>{ t=+t; const c=IDX.cls[cid]; if(!c) return "<h1>Unknown class</h1>";
+  const rows=D.transcripts[cid]; let k=rows.findIndex(r=>t>=r[0]&&t<r[1]); if(k<0) k=rows.length-1;
+  const sid=secAt(cid,t); const a=Math.max(0,k-3), b=Math.min(rows.length,k+8);
+  return `${crumbs(["Start","#/"],["Classes & PDFs","#/sources"],[srcLabel(cid),"#/src/"+cid],[hms(t)])}
+   <div class="k">${srcLabel(cid)} · ${esc(c.title)}</div><h1>${hms(t)}</h1>
+   <p><a class="btn" href="#/tr/${cid}?at=${t}">Whole transcript</a> <a class="btn" href="#/src/${cid}${sid?"?s="+encodeURIComponent(sid):""}">The class notes here</a></p>
+   ${sid?`<details class="sec" open><summary><b>Notes for this part</b> <span class="muted small">${hms(D.sections[sid].a)}–${hms(D.sections[sid].b)} · ${esc(D.sections[sid].t)}</span></summary><div class="body prose wide">${D.sections[sid].h}</div></details>`:""}
+   <h2>What was said</h2><p class="small faint">Machine transcript (Whisper large-v3) with the English translation of Hindi passages. Highlighted: the moment cited.</p>
+   ${rows.slice(a,b).map((r,j)=>twRow(r,a+j===k)).join("")}
+   <p><a class="btn" href="#/tr/${cid}?at=${t}">Continue in the whole transcript →</a></p>`; });
+function twRow(r,here){ if(r[5]===1&&!r[3]&&!r[4]) return ""; const sil=!r[2]&&!r[3];
+  return `<div class="tw${here?" here":""}" id="w${Math.round(r[0])}"><div><a class="t" href="#/t/${CURCID}/${Math.round(r[0])}">${hms(r[0])}</a><div class="lg">${sil?"silence":esc(r[2])}${r[5]?" · re-run":""}</div></div>
+   <div>${sil?'<span class="faint">—</span>':`<div${r[2]&&r[2]!=="en"?' lang="hi" class="dv" style="font-size:1em"':""}>${esc(r[3])}</div>`}${r[4]?`<div class="en">${r[4]}</div>`:""}</div></div>`; }
+let CURCID="";
+on(/^\/tr\/(C[\d.]+)$/,(cid,q)=>{ const c=IDX.cls[cid]; if(!c) return "<h1>Unknown class</h1>"; CURCID=cid;
+  const at=+(q.get("at")||-1); const rows=D.transcripts[cid]; let k=rows.findIndex(r=>at>=r[0]&&at<r[1]); if(k>=0) PENDING_SCROLL="w"+Math.round(rows[k][0]);
+  return `${crumbs(["Start","#/"],["Classes & PDFs","#/sources"],[srcLabel(cid),"#/src/"+cid],["Transcript"])}<div class="k">${srcLabel(cid)}</div><h1>${esc(c.title)} — transcript</h1>
+   <p class="small faint">${rows.length} windows. Hindi passages carry an English translation; windows where the recogniser looped show the cleaner forced re-run.</p>${rows.map((r,j)=>twRow(r,j===k)).join("")}`; });
+
+/* =========================================================== pages from the master document */
+const pageRoute=(re,title,key,lede="")=>on(re,()=>`${crumbs(["Start","#/"],[title])}<h1>${title}</h1>${lede?`<p class="lede">${lede}</p>`:""}<div class="prose wide">${D.pages[key]}</div>`);
+on(/^\/issues$/,()=>`${crumbs(["Start","#/"],["Open questions"])}<h1>Open questions</h1><p class="lede">Where the sources disagree (kept side by side, never silently resolved), what is missing, and what was promised for later.</p>
+ <div class="grid g3" style="margin-bottom:10px">${tile("#/issues?x=c","Contradictions","Counts, mantra texts, deity lists, practice rules.")}${tile("#/gaps","Gaps & missing material","Class 10 Part 2, unreleased PDFs, untaught vratas, promises.")}</div>
+ <h2>Contradictions and discrepancies</h2><div class="prose wide">${D.pages.issues}</div>`);
+pageRoute(/^\/gaps$/,"Gaps and missing material","gaps");
+pageRoute(/^\/glossary$/,"Glossary","glossary","Terms as the course uses them, with the class where each is first explained.");
+pageRoute(/^\/map$/,"Course map","map");
+on(/^\/about$/,()=>`${crumbs(["Start","#/"],["How it was made"])}<h1>How this was made</h1><div class="prose wide">${D.pages.about}</div>
+ <details class="sec"><summary><b>Completeness report</b></summary><div class="body prose wide">${D.pages.complete}</div></details>
+ <details class="sec"><summary><b>Audit report</b></summary><div class="body prose wide">${D.pages.audit}</div></details>
+ <p class="small faint">Data built ${esc(D.built)}. <button class="btn" id="forget">Forget the passphrase on this device</button></p>`);
+document.addEventListener("click",e=>{ if(e.target.id==="forget"){ localStorage.removeItem(STORE); location.reload(); } });
+
+/* =========================================================== search */
+let SI=null;
+function buildSearch(){ SI=[];
+  D.topics.forEach(t=>SI.push({k:"Topic",t:t.n,h:"#/topic/"+t.id,x:fold(t.n+" "+t.o.map(o=>strip(o.a)).join(" ")),raw:t.o.map(o=>strip(o.a)).join(" · ")}));
+  Object.values(D.master).forEach(m=>{ const tp=D.topics.find(t=>t.syn.includes(m.n)); SI.push({k:"Course synthesis",t:m.n+" "+m.t,h:tp?"#/topic/"+tp.id:"#/issues",x:fold(m.t+" "+strip(m.h)),raw:strip(m.h)}); });
+  Object.entries(D.sections).forEach(([sid,s])=>{ const isC=s.a!=null; SI.push({k:isC?srcLabel(s.src):s.src,t:isC?`${hms(s.a)} · ${s.t}`:`p.${s.p}${s.t?" · "+s.t:""}`,h:isC?`#/src/${s.src}?s=${encodeURIComponent(sid)}`:`#/p/${s.src}/${s.p}`,x:fold(s.t+" "+strip(s.h)),raw:strip(s.h)}); });
+  D.ref.mantras.forEach(m=>SI.push({k:"Mantra",t:(m[1]||"")+" · #"+m[0],h:"#/mantras",x:fold(m[3]+" "+m[4]),raw:m[4]}));
+}
+function searchTr(q){ const out=[]; for(const c of D.classes){ for(const r of D.transcripts[c.id]){ if(out.length>=60) return out; const x=fold(r[3]+" "+strip(r[4])); if(x.includes(q)) out.push({k:"Transcript · "+srcLabel(c.id),t:hms(r[0]),h:`#/t/${c.id}/${Math.round(r[0])}`,raw:(strip(r[4])||r[3])}); } } return out; }
+function snippet(raw,q){ const f=fold(raw); const i=f.indexOf(q); if(i<0) return esc(raw.slice(0,180));
+  const a=Math.max(0,i-80), b=Math.min(raw.length,i+q.length+120); return (a?"…":"")+esc(raw.slice(a,i))+"<mark>"+esc(raw.slice(i,i+q.length))+"</mark>"+esc(raw.slice(i+q.length,b))+(b<raw.length?"…":""); }
+on(/^\/search$/,(q)=>{ const v=q.get("q")||""; hooks.push(()=>{const i=$("#sq"); i.focus(); i.selectionStart=i.value.length; if(v) runSearch(v);});
+  return `${crumbs(["Start","#/"],["Search"])}<h1>Search</h1><div class="filters"><input type="search" id="sq" value="${esc(v)}" placeholder="e.g. ruby, Ekādaśī, bādhaka, kheer, 28,000…" aria-label="Search everything" style="flex:1;min-width:260px">
+   <label class="small muted" style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="stx"> include transcripts</label></div>
+   <p class="small faint">Diacritics are ignored: <i>ekadasi</i> finds Ekādaśī.</p><div id="sr" aria-live="polite"></div>`; });
+function runSearch(v){ if(!SI) buildSearch(); const q=fold(v.trim()); const box=$("#sr"); if(!box) return;
+  if(q.length<2){box.innerHTML="";return}
+  const terms=q.split(/\s+/); let hits=SI.filter(e=>terms.every(t=>e.x.includes(t)));
+  const rank=e=>({"Topic":0,"Course synthesis":1,"Mantra":3}[e.k]??2); hits.sort((a,b)=>rank(a)-rank(b));
+  if($("#stx")&&$("#stx").checked) hits=hits.concat(searchTr(terms[0]));
+  box.innerHTML=`<p class="muted small">${hits.length} result${hits.length===1?"":"s"}</p>`+hits.slice(0,200).map(e=>`<div class="hit"><span class="k">${esc(e.k)}</span><br><a href="${e.h}">${esc(e.t)}</a><div class="sn">${snippet(e.raw,terms[0])}</div></div>`).join("");
+}
+let st; document.addEventListener("input",e=>{ if(e.target.id==="sq"){ clearTimeout(st); st=setTimeout(()=>{ history.replaceState(null,"","#/search?q="+encodeURIComponent(e.target.value)); runSearch(e.target.value); },180);} });
+document.addEventListener("change",e=>{ if(e.target.id==="stx") runSearch($("#sq").value); });
+
+/* in-page ?s= and ?o= anchors */
+const _go=go;
+function route(){ const h=decodeURIComponent(location.hash.slice(1)); const q=new URLSearchParams(h.split("?")[1]||"");
+  if(q.get("s")) PENDING_SCROLL=q.get("s"); if(q.get("o")) PENDING_SCROLL="o"+q.get("o");
+  const m=h.match(/^\/(?:t|tr)\/(C[\d.]+)/); if(m) CURCID=m[1];
+  _go(); if(/^\/?$/.test(h.split("?")[0])) emblem($("#heroEmb")); }
+
+/* =========================================================== start */
+function start(){
+  buildIdx(); $("#lock").hidden=true; $("#app").hidden=false; emblem($("#brandEmb"));
+  $("#foot").innerHTML=`Study notes on <i>Remedies In-Depth</i> by Shubham Alock Singh (2023), made for personal use. Printed Devanagari is transcribed from the course PDFs; spoken mantras are as heard. · <a href="#/about">How this was made</a>`;
+  window.addEventListener("hashchange",route); route();
+}
+function setTheme(t){ document.documentElement.dataset.theme=t; localStorage.setItem(THEME,t); $('meta[name=theme-color]').content=t==="day"?"#f4eee2":"#14162a"; }
+$("#themeBtn").addEventListener("click",()=>setTheme(document.documentElement.dataset.theme==="day"?"night":"day"));
+$("#menuBtn").addEventListener("click",()=>{const n=$("#nav"); n.classList.toggle("open"); $("#menuBtn").setAttribute("aria-expanded",n.classList.contains("open"))});
+$("#lockForm").addEventListener("submit",unlock);
+(async()=>{
+  setTheme(localStorage.getItem(THEME)||(matchMedia("(prefers-color-scheme: light)").matches?"day":"night"));
+  emblem($("#lockEmb"));
+  if("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(()=>{});
+  try{ if(await tryStored()) return start(); }catch(e){}
+  $("#lock").hidden=false; $("#pw").focus();
+})();
+</script>
+</body>
+</html>
