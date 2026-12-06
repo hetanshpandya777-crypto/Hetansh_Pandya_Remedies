@@ -5,9 +5,12 @@ A private study site for the *Remedies In-Depth* course (Shubham Alock Singh, Ap
 ## What is on it
 
 - **53 topics** in eight groups (foundations, diagnosis, remedy types, mantra, vrata, Pañcāṅga, life areas, deities…), 237 places where they are taught.
-- **The nine planets**, one page each: counts, mantras, gemstone, metal, colour, days, donations, deities, vratas.
+- **The nine planets**, one page each: what the course calls the best mantra and remedy, counts, gemstone, metal, colour, days, donations, deities, vratas.
+- **Vrata guides** — 25 step-by-step guides (Ekādaśī with all 26, Cāturmāsya, Pradoṣa, Saṅkaṣṭa Caturthī, Satyanārāyaṇa, Saṅkrānti, Pakṣa, the seven weekday vratas, the Śiva panacea, the seasonal vratas printed in P-VRATA): when to start, the day before, the day, the night, the day after, closing, shortcuts, cautions — every step cited. Source: `vrata_guides.py` in the tools folder (kept out of the repository — course content).
+- **Mantras by planet** — per planet, the mantras sorted by kind (Vedic, tantric, pīḍāhara, maṅgala, Gāyatrī, sūkta, Vyāsa stotra, sabīja…) with when to use each, and the "best / most powerful" statements from the classes. Source: `mantra_guide.py` in the tools folder (kept out of the repository).
+- **Index** — every bullet of the class notes and every PDF page point, filed under the planets, tithis, nakṣatras, weekdays, signs, houses, lunar months and deities it names, plus every transcript window that names them. Matching rules: `build/entities.py`.
 - **Tables**: tithi, nakṣatra, yoga, karaṇa, weekday; vratas; temples by rāśi (with the usage rule taught in class); how long and how often to do a remedy.
-- **Mantras**: 620, filterable (printed in Devanagari + IAST; spoken ones as heard).
+- **All 620 mantras**, searchable (printed in Devanagari + IAST; spoken ones as heard).
 - **Classes & PDFs** in their own order, every class with its full transcript (Hindi passages translated).
 - **Open questions**: contradictions between sources, missing material, unfulfilled promises.
 - **Search** across all of it (diacritics ignored), optionally including the transcripts.

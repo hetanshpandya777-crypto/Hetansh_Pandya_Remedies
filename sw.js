@@ -1,6 +1,6 @@
 // Offline cache. The page and the encrypted data are fetched network-first, so a new build reaches devices on the next visit;
 // fonts and icons are cache-first and stored the first time they are used.
-const CACHE = "remedies-v2";
+const CACHE = "remedies-v3";
 const SHELL = ["./", "index.html", "manifest.webmanifest", "icon.svg", "icon-192.png", "icon-512.png",
   "fonts/montserrat-latin-400-normal.woff2", "fonts/montserrat-latin-ext-400-normal.woff2",
   "fonts/montserrat-latin-300-normal.woff2", "fonts/montserrat-latin-600-normal.woff2"];

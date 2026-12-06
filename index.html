@@ -94,7 +94,7 @@ nav.main a[aria-current=page]::after{content:"";position:absolute;left:12px;righ
 .ib{background:var(--chip);border:1px solid var(--line);color:var(--ink);border-radius:11px;height:40px;min-width:40px;display:inline-grid;place-items:center;cursor:pointer;font:inherit;transition:border-color .2s,background .2s}
 .ib:hover{border-color:var(--line2)}
 #menuBtn{display:none}
-@media (max-width:980px){
+@media (max-width:1120px){
   nav.main{display:none;position:absolute;left:0;right:0;top:100%;background:var(--bg);border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;padding:10px 14px 16px}
   nav.main.open{display:flex} nav.main a{padding:13px 14px;font-size:1rem}
   nav.main a[aria-current=page]::after{left:14px;right:auto;width:22px;bottom:6px}
@@ -250,6 +250,38 @@ a.tile .tid{font:600 .66rem var(--sans);letter-spacing:.14em;color:var(--faint)}
 .hit .sn{color:var(--mute);font-size:.9rem;margin-top:4px}
 mark{background:color-mix(in srgb,var(--gold) 30%,transparent);color:var(--ink);border-radius:4px;padding:0 3px}
 
+/* ---------- vrata guides ---------- */
+.vg .occ .node{font-size:.7rem;letter-spacing:.02em}
+.vg .card{padding:18px 22px}
+.vg .card>.k{margin-bottom:2px}
+h2.gh{margin:.1em 0 .4em;font-size:1.18rem;font-weight:600}
+.vg .prose li{margin:.45em 0}
+table.ek td:nth-child(2){font-weight:600;white-space:nowrap}
+table.ek td:first-child{white-space:nowrap;color:var(--mute)}
+table.ek td:last-child{font-size:.78rem;color:var(--faint)}
+.best ul{padding-left:1.1em} .best li{margin:.5em 0}
+.when{display:inline-block;font-size:.84rem;padding:7px 12px;border-radius:12px;background:var(--chip);border:1px solid var(--line);margin:.2em 0 1.2em}
+.tp>article{min-width:0}
+@media (max-width:700px){
+  table.ek{border:0} table.ek thead{display:none} table.ek,table.ek tbody,table.ek tr,table.ek td{display:block;width:100%}
+  table.ek tr{border:1px solid var(--line);border-radius:12px;margin:0 0 10px;padding:8px 0;background:var(--card)}
+  table.ek td{border:0;padding:3px 14px;white-space:normal!important}
+  table.ek td:nth-child(n+3)::before{content:attr(data-l) ": ";font-weight:600;color:var(--mute)}
+  table.ek td:first-child{font-size:.76rem;letter-spacing:.06em;text-transform:uppercase}
+}
+
+/* ---------- index ---------- */
+.ixg{margin:0 0 22px;scroll-margin-top:96px}
+h3.ixh{margin:1.2em 0 .5em;font-size:1rem;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+h3.ixh a{text-decoration:none;color:var(--ink)}
+.ixi{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 16px 6px;margin:0 0 8px}
+.ixi .prose p:first-child,.ixi .prose ul:first-child{margin-top:.2em}
+.ixi .prose ul{padding-left:1em}
+.ixc{font-size:.76rem;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.ixc .tm{font:500 .74rem var(--mono);color:var(--gold);text-decoration:none;padding:2px 6px;border-radius:6px;background:var(--hi)}
+a.xt h3{margin:.1em 0 .25em}
+@media (max-width:640px){.tl{padding-left:46px}.occ .node{left:-46px;width:36px;height:36px}.tl::before{left:17px}}
+
 /* ---------- lock ---------- */
 #lock{min-height:100vh;display:grid;place-items:center;padding:28px}
 #lock .box{max-width:460px;width:100%;text-align:center}
@@ -288,8 +320,8 @@ mark{background:color-mix(in srgb,var(--gold) 30%,transparent);color:var(--ink);
   <a class="brand" href="#/"><svg width="34" height="34" viewBox="0 0 120 120" aria-hidden="true" id="brandEmb"></svg><span><small>Remedies In-Depth</small>The course, by topic</span></a>
   <button class="ib" id="menuBtn" aria-label="Menu" aria-expanded="false">☰</button>
   <nav class="main" id="nav" aria-label="Main">
-    <a href="#/topics">Topics</a><a href="#/planets">Planets</a><a href="#/ref">Tables</a><a href="#/mantras">Mantras</a>
-    <a href="#/sources">Classes &amp; PDFs</a><a href="#/issues">Open questions</a><a href="#/glossary">Glossary</a><a href="#/search" aria-label="Search">Search</a>
+    <a href="#/topics">Topics</a><a href="#/planets">Planets</a><a href="#/vratas">Vratas</a><a href="#/mantras">Mantras</a><a href="#/index">Index</a>
+    <a href="#/ref">Tables</a><a href="#/sources">Sources</a><a href="#/issues">Questions</a><a href="#/search" aria-label="Search">Search</a>
   </nav>
   <button class="ib" id="themeBtn" aria-label="Switch between night and day">◐</button>
 </div></header>
@@ -369,6 +401,7 @@ function buildIdx(){
   IDX.cls=Object.fromEntries(D.classes.map(c=>[c.id,c])); IDX.pdf=Object.fromEntries(D.pdfs.map(p=>[p.id,p]));
   IDX.src={...IDX.cls,...IDX.pdf}; IDX.order=[...D.classes.map(c=>c.id),...D.pdfs.map(p=>p.id)];
   IDX.topic=Object.fromEntries(D.topics.map(t=>[t.id,t]));
+  IDX.ent=Object.fromEntries(D.ents.map(e=>[e.id,e]));
   IDX.cats=[...new Set(D.topics.map(t=>t.c))];
   IDX.secOfTopic={}; D.topics.forEach(t=>t.o.forEach(o=>{if(o.sid)(IDX.secOfTopic[o.sid]??=new Set()).add(t.id)}));
 }
@@ -386,7 +419,7 @@ function go(){
   for(const [re,fn] of routes){const m=path.match(re); if(m){ const v=$("#view"); v.innerHTML=fn(...m.slice(1),q)||""; after(v,path); return; }}
   $("#view").innerHTML=`<h1>Not found</h1><p><a href="#/">Back to the start</a></p>`;
 }
-const NAVMAP=[["/topic","#/topics"],["/planet","#/planets"],["/ref","#/ref"],["/mantras","#/mantras"],["/src","#/sources"],["/sources","#/sources"],["/t/","#/sources"],["/tr/","#/sources"],["/p/","#/sources"],["/map","#/sources"],["/about","#/sources"],["/issues","#/issues"],["/gaps","#/issues"],["/glossary","#/glossary"],["/search","#/search"]];
+const NAVMAP=[["/topic","#/topics"],["/planet","#/planets"],["/vrata","#/vratas"],["/index","#/index"],["/x/","#/index"],["/ref","#/ref"],["/mantras","#/mantras"],["/src","#/sources"],["/sources","#/sources"],["/t/","#/sources"],["/tr/","#/sources"],["/p/","#/sources"],["/map","#/sources"],["/about","#/sources"],["/issues","#/issues"],["/gaps","#/issues"],["/glossary","#/index"],["/search","#/search"]];
 function after(v,path){
   const hit=(NAVMAP.find(([p])=>path.startsWith(p))||[])[1];
   $$("nav.main a").forEach(a=>{ if(a.getAttribute("href")===hit) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); });
@@ -405,16 +438,18 @@ on(/^\/?$/,()=>{
   return `<section class="hero"><div>
     <div class="k">Shubham Alock Singh · April – July 2023</div>
     <h1><span class="nb">Remedies In&#8209;Depth</span><span class="g">the course, topic by topic</span></h1>
-    <p class="lede">Thirteen classes and six PDFs, regrouped so that each subject sits in one place. Open a topic to see what the course teaches about it, then every class and PDF that touches it, in the order it was taught, with the notes and the moment in the recording behind each point.</p>
+    <p class="lede">Thirteen classes and six PDFs, regrouped so you never have to go class by class: every planet, vrata, mantra, tithi, nakṣatra and deity sits in one place — what the course says works best, the step-by-step method, and every statement behind it, with the moment in the recording or the PDF page.</p>
     <div class="stats"><div><b>${D.topics.length}</b><span>topics</span></div><div><b>${nOcc}</b><span>places taught</span></div><div><b>13</b><span>classes · 32 h</span></div><div><b>690</b><span>PDF pages</span></div><div><b>${D.ref.mantras.length}</b><span>mantras</span></div></div>
-    <p style="margin-top:26px;display:flex;gap:10px;flex-wrap:wrap"><a class="btn pri" href="#/topics">Browse the topics <span class="ar">→</span></a><a class="btn" href="#/search">Search everything</a></p>
+    <p style="margin-top:26px;display:flex;gap:10px;flex-wrap:wrap"><a class="btn pri" href="#/planets">Start with a planet <span class="ar">→</span></a><a class="btn" href="#/vratas">Vrata guides</a><a class="btn" href="#/index">Index</a><a class="btn" href="#/search">Search</a></p>
   </div><div class="emb" style="justify-self:center"><svg width="360" height="360" viewBox="0 0 120 120" aria-hidden="true" id="heroEmb" class="orbit"></svg></div></section>
-  ${sh("Start here","Six ways in")}
+  ${sh("Start here","Eight ways in")}
   <div class="grid g3">
+    ${tile("#/planets","The nine planets","Everything for one planet on one page: the best mantras, counts, gems, donations, deities, vratas — and every word said about it.")}
+    ${tile("#/vratas","Vrata guides",`${D.guides.length} step-by-step guides — Ekādaśī, Pradoṣa, Caturthī, Cāturmāsya…: when to start, the day before, the day, the day after.`)}
+    ${tile("#/mantras","Mantras by planet",`What the course calls the best mantra for each planet and purpose; all ${D.ref.mantras.length} mantras sorted by kind.`)}
+    ${tile("#/index","Index",`Every class and PDF statement filed under its planet, tithi, nakṣatra, weekday, sign, house, month or deity — ${D.items.length.toLocaleString("en")} statements, ${D.ents.reduce((a,e)=>a+e.tr.length,0).toLocaleString("en")} moments in the recordings.`)}
     ${tile("#/topics","Topics","Gemstones, mantras, vratas, bādhā, marriage… — each with every class lined up.")}
-    ${tile("#/planets","The nine planets","Everything for one planet on one page: counts, mantras, gems, donations, deities, vratas.")}
     ${tile("#/ref","Reference tables","Tithi, nakṣatra, yoga, karaṇa and weekday remedies; vratas; temples by rāśi; how long to continue.")}
-    ${tile("#/mantras","Mantras",`${D.ref.mantras.length} mantras — printed ones in Devanagari and IAST, spoken ones as heard.`)}
     ${tile("#/sources","Classes & PDFs","Read any class or PDF in its own order, with the transcript one tap away.")}
     ${tile("#/issues","Open questions","Where the sources disagree, what is missing, what was promised and not delivered.")}
   </div>
@@ -444,7 +479,7 @@ on(/^\/topic\/(T\d+)$/,(id)=>{
   const have={}; t.o.forEach((o,i)=>{(have[o.s]??=i)});
   const syn=t.syn.map(n=>D.master[n]).filter(Boolean);
   const sameCat=D.topics.filter(x=>x.c===t.c), k=sameCat.indexOf(t);
-  const nav=[syn.length?["syn","What the course teaches"]:null,(t.ref.length||t.vk)?["tabs","Tables"]:null,["across","Across the course"]].filter(Boolean);
+  const nav=[syn.length?["syn","What the course teaches"]:null,(t.ref.length||t.vk||TOPIC_GUIDES[id])?["tabs","Guides & tables"]:null,["across","Across the course"]].filter(Boolean);
   return `${crumbs(["Start","#/"],["Topics","#/topics"],[t.c])}
   <div class="tp"><article>
   <div class="k">${t.id} · ${esc(t.c)}</div><h1>${esc(t.n)}</h1>
@@ -454,7 +489,7 @@ on(/^\/topic\/(T\d+)$/,(id)=>{
       :`<span role="listitem" title="${esc(srcLabel(s))} — not here">${SHORT(s)}</span>`)).join("")}</div>
   <div class="stripk"><span>Classes 1 → 11</span><span>PDFs</span></div>
   ${syn.length?`<section id="syn">${sh("Synthesis","What the course teaches")}<div class="prose syn">${syn.map(m=>`<h3>${esc(m.t)}</h3>${m.h}`).join("")}</div></section>`:""}
-  ${t.ref.length||t.vk?`<section id="tabs">${sh("Reference","Tables for this topic")}${refInline(t)}</section>`:""}
+  ${t.ref.length||t.vk||TOPIC_GUIDES[id]?`<section id="tabs">${sh("Guides and reference","Step by step, and the tables")}${refInline(t)}</section>`:""}
   <section id="across">${sh(`${t.o.length} places · in the order taught`,"Across the course")}
   <div class="tl">${t.o.map((o,i)=>occCard(o,i,id)).join("")}</div></section>
   <p style="margin-top:26px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap">
@@ -509,18 +544,22 @@ function refInline(t){
     if(r==="temples") h+=`<p><a class="btn" href="#/ref/temples">Temples by rāśi — all six sections</a></p>`;
     if(r==="mantras") h+=`<p><a class="btn" href="#/mantras">Open the mantra list</a></p>`;
   }
+  const tg=(TOPIC_GUIDES[t.id]||[]).map(id=>D.guides.find(g=>g.id===id)).filter(Boolean);
+  if(tg.length) h=`<h3>Step-by-step guides</h3><div class="grid g2">${tg.map(guideTile).join("")}</div>`+h;
   if(t.vk){ const re=new RegExp(t.vk,"i"); const rows=D.ref.vratas.filter(v=>re.test(strip(v[0]))||re.test(strip(v[1])));
-    if(rows.length) h+=`<h3>Vratas</h3>`+vrataCards(rows); }
+    if(rows.length) h+=`<h3>Vratas — summary table</h3>`+vrataCards(rows); }
   return h;
 }
+const TOPIC_GUIDES={T29:["rules"],T30:["sankranti"],T31:["sunday","monday","tuesday","wednesday","thursday","friday","saturday"],T32:["paksha"],T36:["ekadashi"],T37:["chaturmasya"],
+  T38:["chaturthi"],T39:["pradosha","shiva-panacea"],T40:["satyanarayana"],T44:["hanumad"]};
 function vrataCards(rows){return `<div class="grid g2">${rows.map(v=>`<div class="card"><h3 style="margin-top:0">${v[0]}</h3>
   <p class="small muted">${v[1]} · ${v[2]}</p><p>${v[3]}</p><p class="small"><b>Duration:</b> ${v[4]}</p><p class="small"><b>Gives:</b> ${v[5]}</p>${v[6]?`<p class="small"><b>Cautions:</b> ${v[6]}</p>`:""}<p class="small faint">${v[7]}</p></div>`).join("")}</div>`}
 
 on(/^\/ref$/,()=>`${crumbs(["Start","#/"],["Tables"])}<h1>Reference tables</h1><p class="lede">The course's lists in one place. Every row carries its source; tap a time to hear it.</p>
- <div class="grid g3">${[["planets","The nine planets","25 facts per planet"],["mantras","Mantras",D.ref.mantras.length+" mantras"],["tithi","Tithi","deities, food vratas, results"],["nakshatra","Nakṣatra","deities, substitutes, trees"],["yoga","Yoga","deities and donations"],["karana","Karaṇa","deities, Bhadrā/Viṣṭi"],["weekday","Weekday","planet and nature"],["vratas","Vratas",D.ref.vratas.length+" vratas"],["temples","Temples by rāśi","six sections × 12 signs + the rule"],["rules","How long, how often","duration and frequency rules"]]
-   .map(([k,t,p])=>tile(k==="planets"?"#/planets":k==="mantras"?"#/mantras":"#/ref/"+k,t,p)).join("")}</div>`);
+ <div class="grid g3">${[["planets","The nine planets","25 facts per planet"],["mantras","Mantras",D.ref.mantras.length+" mantras"],["tithi","Tithi","deities, food vratas, results"],["nakshatra","Nakṣatra","deities, substitutes, trees"],["yoga","Yoga","deities and donations"],["karana","Karaṇa","deities, Bhadrā/Viṣṭi"],["weekday","Weekday","planet and nature"],["guides","Vrata guides",D.guides.length+" step-by-step guides"],["vratas","Vratas (summary)",D.ref.vratas.length+" vratas"],["temples","Temples by rāśi","six sections × 12 signs + the rule"],["rules","How long, how often","duration and frequency rules"]]
+   .map(([k,t,p])=>tile(k==="planets"?"#/planets":k==="mantras"?"#/mantras":k==="guides"?"#/vratas":"#/ref/"+k,t,p)).join("")}</div>`);
 on(/^\/ref\/(tithi|nakshatra|yoga|karana|weekday|rules)$/,k=>`${crumbs(["Start","#/"],["Tables","#/ref"],[TBL[k].t])}<h1>${TBL[k].t}</h1>${table(k)}`);
-on(/^\/ref\/vratas$/,()=>`${crumbs(["Start","#/"],["Tables","#/ref"],["Vratas"])}<h1>Vratas</h1><div class="filters"><input type="search" id="vf" placeholder="Filter vratas…" aria-label="Filter vratas"></div><div id="vl">${vrataCards(D.ref.vratas)}</div>
+on(/^\/ref\/vratas$/,()=>`${crumbs(["Start","#/"],["Tables","#/ref"],["Vratas"])}<h1>Vratas</h1><p class="lede">A one-card summary of each vrata. For the full method — when to start, the day before, the day, the day after — open the <a href="#/vratas">step-by-step guides</a>.</p><div class="filters"><input type="search" id="vf" placeholder="Filter vratas…" aria-label="Filter vratas"></div><div id="vl">${vrataCards(D.ref.vratas)}</div>
   <p class="small faint">Seasonal vratas printed in P-VRATA pp.125–151 are not taught in any class — see <a href="#/issues">Open questions</a>.</p>`);
 on(/^\/ref\/temples$/,()=>{
   return `${crumbs(["Start","#/"],["Tables","#/ref"],["Temples by rāśi"])}<h1>Temples by rāśi</h1>
@@ -540,16 +579,23 @@ document.addEventListener("input",e=>{
 /* =========================================================== planets */
 on(/^\/planets$/,()=>`${crumbs(["Start","#/"],["Planets"])}<h1>The nine planets</h1><p class="lede">Everything the course gives for one planet on one page: japa counts, the mantras, gemstone and metal, colour, best day, donations, deities, vratas — with sources.</p>
   <div class="grid g9">${D.ref.planets.map(p=>`<a class="card tile pl" href="#/planet/${p}" style="--pc:${PCOL[p]}"><span class="disc" style="background:${PCOL[p]}"></span><div><h3 style="margin:.2em 0 0">${p}</h3><p>${PSK[p]}</p></div><span class="go" aria-hidden="true">→</span></a>`).join("")}</div>`);
+const PDAY={Sun:"sunday",Moon:"monday",Mars:"tuesday",Mercury:"wednesday",Jupiter:"thursday",Venus:"friday",Saturn:"saturday",Rahu:"saturday",Ketu:"saturday"};
 on(/^\/planet\/(\w+)$/,p=>{
   if(!PCOL[p]) return "<h1>Unknown planet</h1>";
-  const ms=D.ref.mantras.filter(m=>m[1]===p);
-  const vr=D.ref.vratas.filter(v=>new RegExp("\\b"+p+"\\b|"+PSK[p],"i").test(strip(v[0]+" "+v[1])));
+  const ms=D.ref.mantras.filter(m=>m[1]===p), E=IDX.ent[p];
+  const gs=D.guides.filter(g=>g.id===PDAY[p]||(g.e.includes(p)&&g.id!==PDAY[p]));
   const i=D.ref.planets.indexOf(p), pr=D.ref.planets[(i+8)%9], nx=D.ref.planets[(i+1)%9];
   return `${crumbs(["Start","#/"],["Planets","#/planets"],[p])}
-   <div class="ph" style="--pc:${PCOL[p]}"><span class="disc" style="background:${PCOL[p]}"></span><div><div class="k">${PSK[p]} · planet ${i+1} of 9</div><h1>${p}</h1><div class="chips" style="margin-top:8px"><span class="chip">${ms.length} mantras</span>${vr.length?`<span class="chip">${vr.length} vrata${vr.length===1?"":"s"}</span>`:""}</div></div></div>
+   <div class="ph" style="--pc:${PCOL[p]}"><span class="disc" style="background:${PCOL[p]}"></span><div><div class="k">${PSK[p]} · planet ${i+1} of 9</div><h1>${p}</h1>
+    <div class="chips" style="margin-top:8px"><a class="chip" href="#/mantras/${p}">${ms.length} mantras</a><a class="chip" href="#/x/${p}">${E.it.length} statements in the notes &amp; PDFs</a><a class="chip" href="#/x/${p}?s=rec">${E.tr.length} moments in the recordings</a></div></div></div>
+   <div class="grid g3" style="margin-top:18px">
+    ${tile("#/x/"+p,`Everything said about ${p}`,`All ${E.it.length} statements from the 13 classes and 6 PDFs, in the order taught — and ${E.tr.length} moments in the recordings.`,"Index")}
+    ${tile("#/mantras/"+p,`${p} mantras, by kind`,`Vedic, tantric, pīḍāhara, maṅgala, Gāyatrī, sūkta… — each with when to use it.`,"Mantras")}
+    ${gs.length?tile("#/vrata/"+gs[0].id,gs[0].n,trunc(strip(gs[0].gist),130),"Vrata guide"):""}
+   </div>
+   ${sh("What the course says works best","Best mantras and remedies")}<div class="prose wide best">${D.mg.planet[p]||""}</div>
    ${sh("25 facts, with sources","At a glance")}<dl class="kv">${D.ref.matrix.map(([a,d])=>d[p]&&d[p]!=="—"?`<dt>${esc(a)}</dt><dd>${d[p]}</dd>`:"").join("")}</dl>
-   ${vr.length?`${sh("Fasts and observances","Vratas")}${vrataCards(vr)}`:""}
-   ${sh(`${ms.length} printed and spoken`,"Mantras")}${ms.slice(0,400).map(mCard).join("")}
+   ${gs.length?`${sh("Step by step","Vratas for "+p)}<div class="grid g2">${gs.map(guideTile).join("")}</div>`:""}
    <p style="margin-top:24px;display:flex;justify-content:space-between"><a class="btn" href="#/planet/${pr}">← ${pr}</a><a class="btn" href="#/planet/${nx}">${nx} →</a></p>`;
 });
 
@@ -558,8 +604,16 @@ function mCard(m){ const pr=m[6].startsWith("printed");
   return `<div class="card mn" style="margin-bottom:10px"><div class="meta"><span>#${m[0]}</span>${m[1]?`<span class="chip">${PCOL[m[1]]?`<span class="dot" style="background:${PCOL[m[1]]}"></span>`:""}${esc(m[1])}</span>`:""}<span>${m[5]}</span><span class="role ${pr?"":"Advanced"}">${pr?"printed":"spoken — as heard"}</span></div>
    ${pr&&m[3]?`<div class="dvb" lang="sa">${esc(m[3])}</div>`:""}<div class="ia">${esc(m[4])}</div><div class="small faint" style="margin-top:4px">${m[2]}</div></div>`; }
 on(/^\/mantras$/,()=>{ hooks.push(renderMantras);
-  const ps=[...new Set(D.ref.mantras.map(m=>m[1]).filter(Boolean))];
-  return `${crumbs(["Start","#/"],["Mantras"])}<h1>Mantras</h1><p class="lede">Printed mantras are given in Devanagari exactly as on the page, with the printed IAST. Spoken ones were heard in class and are written as heard — check them against a printed source before use. How to chant them: <a href="#/topic/T21">Mantra alchemy</a>, <a href="#/topic/T24">Nyāsa and viniyoga</a>.</p>
+  const ps=[...new Set(D.ref.mantras.map(m=>m[1]).filter(Boolean))], gods=ps.filter(p=>!PCOL[p]);
+  const n=p=>D.ref.mantras.filter(m=>m[1]===p).length;
+  return `${crumbs(["Start","#/"],["Mantras"])}<h1>Mantras</h1><p class="lede">Planet by planet: what the course calls the best mantra, then every mantra for that planet sorted by kind, each kind with when to use it. Printed mantras are in Devanagari exactly as on the page; spoken ones are written as heard — check them against a printed source before use.</p>
+  ${sh("Choose a planet","By planet")}
+  <div class="grid g9">${D.ref.planets.map(p=>`<a class="card tile pl" href="#/mantras/${p}" style="--pc:${PCOL[p]}"><span class="disc" style="background:${PCOL[p]}"></span><div><h3 style="margin:.2em 0 0">${p}</h3><p>${n(p)} mantras</p></div><span class="go" aria-hidden="true">→</span></a>`).join("")}</div>
+  <p class="chips" style="margin-top:14px">${gods.map(g=>`<a class="chip" href="#/mantras/${encodeURIComponent(g)}">${esc(g)} <span class="faint">${n(g)}</span></a>`).join("")}<a class="chip" href="#/mantras/other">General <span class="faint">${D.ref.mantras.filter(m=>!m[1]).length}</span></a></p>
+  ${sh("Rules that apply to every mantra","How to get the best result")}<div class="prose wide best">${D.mg.general}</div>
+  ${sh("When you know the problem, not the planet","Best mantras by purpose")}<div class="prose wide best">${D.mg.purpose}</div>
+  ${sh("The ten kinds in the Graha Mantra PDF","Which kind, when")}<div class="grid g2">${D.mg.types.map(([k,l,h])=>`<div class="card"><h3 style="margin-top:0">${esc(l)}</h3><div class="small prose">${h}</div></div>`).join("")}</div>
+  ${sh(`All ${D.ref.mantras.length}`,"Search every mantra")}
   <div class="filters"><input type="search" id="mq" placeholder="Search mantras (IAST or Devanagari)…" aria-label="Search mantras">
    <select id="mp" aria-label="Planet or deity"><option value="">All planets & deities</option>${ps.map(p=>`<option>${esc(p)}</option>`).join("")}</select>
    <select id="mt" aria-label="Kind"><option value="">Printed and spoken</option><option value="printed">Printed (PDF)</option><option value="spoken">Spoken in class</option></select>
@@ -567,6 +621,96 @@ on(/^\/mantras$/,()=>{ hooks.push(renderMantras);
 function renderMantras(){ const box=$("#ml"); if(!box) return; const q=fold($("#mq").value), p=$("#mp").value, t=$("#mt").value;
   const rows=D.ref.mantras.filter(m=>(!p||m[1]===p)&&(!t||m[6].startsWith(t))&&(!q||fold(m[3]+" "+m[4]+" "+strip(m[2])).includes(q)));
   $("#mc").textContent=rows.length+" shown"; box.innerHTML=rows.slice(0,250).map(mCard).join("")+(rows.length>250?`<p class="faint">Showing the first 250 — narrow the filter to see the rest.</p>`:""); }
+
+/* one planet's (or deity's) mantras, sorted by kind */
+on(/^\/mantras\/(.+)$/,(who)=>{ who=decodeURIComponent(who); const isP=!!PCOL[who], other=who==="other";
+  const ms=D.ref.mantras.filter(m=>other?!m[1]:m[1]===who); if(!ms.length) return "<h1>No mantras for that name</h1>";
+  const kinds=[...D.mg.types,["other","Other mantras — vrata, nyāsa, saṅkalpa, spoken",""]];
+  const groups=kinds.map(([k,l,h])=>[k,l,h,ms.filter(m=>(m[7]||"other")===k)]).filter(g=>g[3].length);
+  return `${crumbs(["Start","#/"],["Mantras","#/mantras"],[other?"General":who])}
+   ${isP?`<div class="ph" style="--pc:${PCOL[who]}"><span class="disc" style="background:${PCOL[who]}"></span><div><div class="k">${PSK[who]} · mantras</div><h1>${who}</h1><div class="chips" style="margin-top:8px"><a class="chip" href="#/planet/${who}">The ${who} page</a><a class="chip" href="#/x/${who}">Everything said about ${who}</a></div></div></div>`
+        :`<div class="k">Mantras</div><h1>${esc(other?"General mantras":who)}</h1>`}
+   ${isP&&D.mg.planet[who]?`${sh("What the course says works best","Best for "+who)}<div class="prose wide best">${D.mg.planet[who]}</div>`:""}
+   ${sh(`${ms.length} mantras in ${groups.length} kinds`,"By kind")}
+   <p class="chips">${groups.map(([k,l,h,r])=>`<a class="chip" href="#/mantras/${encodeURIComponent(who)}?s=mk-${k}">${esc(l.split(" — ")[0])} <span class="faint">${r.length}</span></a>`).join("")}</p>
+   ${groups.map(([k,l,h,r])=>`<details class="sec" id="mk-${k}"${groups.length<=3?" open":""}><summary><b>${esc(l)}</b> <span class="muted small">${r.length}</span></summary><div class="body">${h?`<div class="notes prose small" style="margin:12px 0 14px"><b>When to use:</b> ${strip(h)===h?h:h.replace(/^<p>|<\/p>$/g,"")}</div>`:""}${r.map(mCard).join("")}</div></details>`).join("")}`; });
+
+/* =========================================================== vrata guides */
+const GNODE={about:"Why",when:"When",before:"−1",day:"Day",night:"Eve",after:"+1",close:"End",short:"Alt",caution:"!",extra:"+"};
+const GKICK={about:"Why and who",when:"When to start",before:"The day before",day:"On the day",night:"Evening and night",after:"The day after",close:"Closing",short:"If you cannot do it fully",caution:"Cautions",extra:"Also"};
+const guideTile=g=>`<a class="card tile" href="#/vrata/${g.id}"><div class="k">${esc(g.d)}</div><h3>${esc(g.n)}</h3><p>${esc(g.w)}</p><span class="go" aria-hidden="true">→</span></a>`;
+on(/^\/vratas$/,()=>`${crumbs(["Start","#/"],["Vratas"])}<div class="k">${D.guides.length} guides</div><h1>Vrata guides</h1>
+  <p class="lede">Each vrata step by step, from the classes and the Vrata PDF only: when to begin, what to do the day before, on the day, that evening and the day after, how to close it, the shortcuts and the cautions. Every step carries its source.</p>
+  <p><a class="btn pri" href="#/vrata/rules">Start with the rules for every vrata <span class="ar">→</span></a> <a class="btn" href="#/vrata/ekadashi">Ekādaśī</a> <a class="btn" href="#/vrata/pradosha">Pradoṣa</a> <a class="btn" href="#/vrata/chaturthi">Saṅkaṣṭa Caturthī</a></p>
+  ${D.gorder.map(gr=>{const gs=D.guides.filter(g=>g.g===gr); return gs.length?`${sh(gr==="Seasonal (printed only)"?"Printed in P-VRATA, not taught in class":"",esc(gr))}<div class="grid g2">${gs.map(guideTile).join("")}</div>`:""}).join("")}
+  <p class="small faint" style="margin-top:22px">The short summary table of all vratas is still under <a href="#/ref/vratas">Tables → Vratas</a>.</p>`);
+on(/^\/vrata\/([\w-]+)$/,id=>{ const g=D.guides.find(x=>x.id===id); if(!g) return "<h1>Unknown vrata</h1>";
+  const k=D.guides.indexOf(g), pr=D.guides[k-1], nx=D.guides[k+1], wk=g.g==="Planet weekday vratas";
+  const node=(s,i)=>wk&&["day","night","extra"].includes(s.k)?String(["day","night","extra"].indexOf(s.k)+1):(GNODE[s.k]||"•");
+  const rel=[...new Set(g.e)].map(e=>IDX.ent[e]).filter(Boolean);
+  return `${crumbs(["Start","#/"],["Vratas","#/vratas"],[g.n])}
+  <div class="tp"><article>
+   <div class="k">${esc(g.g)} · ${esc(g.d)}</div><h1>${esc(g.n)}</h1>
+   <p class="lede">${g.gist}</p>
+   <p class="when"><b>When:</b> ${esc(g.w)}</p>
+   <div class="tl vg">${g.secs.map((s,i)=>`<div class="occ" id="gs${i}"><span class="node" aria-hidden="true">${node(s,i)}</span><div class="card">
+     ${wk&&["day","night","extra"].includes(s.k)?`<div class="k">Method</div>`:fold(GKICK[s.k]||"")===fold(s.t)?"":`<div class="k">${GKICK[s.k]||""}</div>`}<h2 class="gh">${esc(s.t)}</h2><div class="prose wide">${s.h}</div></div></div>`).join("")}</div>
+   ${g.tbl==="ekadashi_list"?`<section id="list">${sh("Each Ekādaśī — what it asks and what it gives","All 26 Ekādaśīs")}<div style="overflow-x:auto"><table class="ek"><thead><tr><th>Month · pakṣa</th><th>Ekādaśī</th><th>Viṣṇu form</th><th>What to do</th><th>Gives</th><th>Source</th></tr></thead><tbody>${D.ekadashi.map(r=>`<tr>${r.map((c,j)=>`<td data-l="${["Month","Ekādaśī","Viṣṇu form","Do","Gives","Source"][j]}">${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div></section>`:""}
+   ${rel.length?`${sh("Everything else the course says","In the index")}<p class="chips">${rel.map(e=>`<a class="chip" href="#/x/${e.id}">${esc(e.n)} <span class="faint">${e.it.length}</span></a>`).join("")}</p>`:""}
+   <p style="margin-top:26px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap">${pr?`<a class="btn" href="#/vrata/${pr.id}">← ${esc(pr.n)}</a>`:"<span></span>"}${nx?`<a class="btn" href="#/vrata/${nx.id}">${esc(nx.n)} →</a>`:""}</p>
+  </article><aside aria-label="On this page"><div class="k">Steps</div>
+   ${g.secs.map((s,i)=>`<a href="#/vrata/${id}?s=gs${i}"><span class="nd">${node(s,i)}</span>${esc(trunc(s.t,40))}</a>`).join("")}
+   ${g.tbl?`<a href="#/vrata/${id}?s=list"><span class="nd">26</span>All 26 Ekādaśīs</a>`:""}
+   <div class="k" style="margin-top:22px">Other vratas</div>${D.guides.filter(x=>x.g===g.g&&x!==g).slice(0,8).map(x=>`<a href="#/vrata/${x.id}">${esc(x.n)}</a>`).join("")}
+  </aside></div>`; });
+
+/* =========================================================== index: every statement by planet, tithi, nakṣatra… */
+on(/^\/index$/,()=>`${crumbs(["Start","#/"],["Index"])}<h1>Index</h1>
+  <p class="lede">Every statement in the 13 classes and the 6 PDFs, filed under each planet, tithi, nakṣatra, weekday, sign, house, month and deity it mentions — and every moment in the recordings where it is spoken of. Open one to read all of it in the order taught, without going class by class.</p>
+  <div class="filters"><input type="search" id="xf" placeholder="Find an entry — e.g. Saturn, Ekādaśī, Rohiṇī, 7th house…" aria-label="Find an index entry"></div>
+  <div class="catnav">${D.kinds.map(([k,l])=>`<a class="chip" href="#/index?s=k-${k}">${esc(l)}</a>`).join("")}<a class="chip" href="#/glossary">Glossary</a></div>
+  ${D.kinds.map(([k,l])=>`<section class="cat" id="k-${k}" data-cat>${sh("",esc(l))}<div class="grid ${k==="planet"?"g9":"g3"}">${D.ents.filter(e=>e.k===k).map(e=>`<a class="card tile xt" href="#/x/${e.id}" data-name="${esc(fold(e.n+" "+e.alt))}">${k==="planet"?`<span class="disc" style="display:block;background:${PCOL[e.id]};width:30px;height:30px;margin-bottom:10px"></span>`:""}<h3>${esc(e.n)}</h3><p>${e.alt?esc(e.alt)+" · ":""}${e.it.length} statements · ${e.tr.length} in recordings</p></a>`).join("")}</div></section>`).join("")}
+  <p class="small faint">Matching is by name, so a statement that mentions a planet only in passing is listed too; a statement that refers to it without naming it is not.</p>`);
+document.addEventListener("input",e=>{ if(e.target.id==="xf"){ const q=fold(e.target.value);
+  $$("a.xt").forEach(a=>a.hidden=!!q&&!a.dataset.name.includes(q)); $$("section[data-cat]").forEach(s=>s.hidden=!$$("a.xt",s).some(a=>!a.hidden)); }
+  if(e.target.id==="xq"){ const q=fold(e.target.value); $$(".ixi").forEach(x=>x.hidden=!!q&&!fold(x.textContent).includes(q));
+    $$(".ixg").forEach(g=>g.hidden=!$$(".ixi",g).some(x=>!x.hidden)); } });
+function refRow(e){ // the reference-table row for a tithi / nakṣatra / weekday entry
+  const pick=(key)=>D.ref[key].find(r=>fold(r[0]).replace(/[^a-z]/g,"").startsWith(fold(e.n).replace(/[^a-z]/g,"").slice(0,5)));
+  const key=e.k==="tithi"?"tithi":e.k==="nakshatra"?"nakshatra":e.k==="weekday"?"weekday":null; if(!key) return "";
+  const r=pick(key); return r?`<div style="overflow-x:auto"><table><thead><tr>${TBL[key].h.map(h=>`<th>${h}</th>`).join("")}</tr></thead><tbody><tr>${r.map(c=>`<td>${c}</td>`).join("")}</tr></tbody></table></div><p class="small faint">From <a href="#/ref/${key}">Tables → ${TBL[key].t}</a>.</p>`:""; }
+on(/^\/x\/([\w-]+)$/,id=>{ const e=IDX.ent[id]; if(!e) return "<h1>Unknown index entry</h1>";
+  const kl=(D.kinds.find(k=>k[0]===e.k)||[])[1]||"";
+  const by={}; e.it.forEach(i=>{const [sid]=D.items[i]; const s=D.sections[sid]; (by[s.src]??=[]).push(i)});
+  const cls=IDX.order.filter(s=>by[s]&&IDX.cls[s]), pdf=IDX.order.filter(s=>by[s]&&IDX.pdf[s]);
+  const gs=D.guides.filter(g=>g.e.includes(id)), tps=topicsFor(e);
+  const grp=s=>`<div class="ixg" id="g-${s}"><h3 class="ixh"><a href="#/src/${s}">${esc(srcLabel(s))}</a> <span class="muted small">${esc(srcTitle(s))}</span> <span class="faint small">· ${by[s].length}</span></h3>${by[s].map(ixItem).join("")}</div>`;
+  hooks.push(()=>{ const b=$("#recBtn"); if(b&&location.hash.includes("s=rec")) b.click(); });
+  return `${crumbs(["Start","#/"],["Index","#/index"],[kl,"#/index?s=k-"+e.k],[e.n])}
+  <div class="tp"><article>
+   ${e.k==="planet"?`<div class="ph" style="--pc:${PCOL[id]}"><span class="disc" style="background:${PCOL[id]}"></span><div><div class="k">${esc(kl)} · everything said</div><h1>${esc(e.n)}</h1></div></div>`:`<div class="k">${esc(kl)} · everything said</div><h1>${esc(e.n)}</h1>`}
+   <p class="muted">${e.alt?esc(e.alt)+" — ":""}${plural(e.it.length,"statement","statements")} in ${plural(cls.length,"class","classes")} and ${plural(pdf.length,"PDF","PDFs")}, and ${plural(e.tr.length,"moment","moments")} in the recordings.</p>
+   <p class="chips">${e.k==="planet"?`<a class="chip" href="#/planet/${id}">The ${id} page</a><a class="chip" href="#/mantras/${id}">${id} mantras</a>`:""}${gs.map(g=>`<a class="chip" href="#/vrata/${g.id}">Vrata guide: ${esc(g.n)}</a>`).join("")}${tps.map(t=>`<a class="chip" href="#/topic/${t.id}">${esc(trunc(t.n,40))}</a>`).join("")}</p>
+   ${refRow(e)}
+   <div class="filters"><input type="search" id="xq" placeholder="Filter these statements…" aria-label="Filter statements"></div>
+   ${cls.length?`<section id="cls">${sh("In the order taught","In the classes")}${cls.map(grp).join("")}</section>`:""}
+   ${pdf.length?`<section id="pdfs">${sh("Page by page","In the PDFs")}${pdf.map(grp).join("")}</section>`:""}
+   ${e.tr.length?`<section id="rec">${sh("Machine transcript, with translations","In the recordings")}<p class="small muted">Every window of the recordings where ${esc(e.n)} is named — useful to hear what the notes summarise.</p><button class="btn" id="recBtn" data-eid="${id}">Show all ${e.tr.length} moments</button><div id="recBox"></div></section>`:""}
+  </article><aside aria-label="On this page"><div class="k">Classes</div>
+   ${cls.map(s=>`<a href="#/x/${id}?s=g-${s}"><span class="nd">${s.slice(1)}</span>${esc(trunc(srcTitle(s),30))} · ${by[s].length}</a>`).join("")}
+   ${pdf.length?`<div class="k" style="margin-top:18px">PDFs</div>`+pdf.map(s=>`<a href="#/x/${id}?s=g-${s}"><span class="nd">${SHORT(s)}</span>${esc(trunc(srcTitle(s),30))} · ${by[s].length}</a>`).join(""):""}
+   ${e.tr.length?`<div class="k" style="margin-top:18px">Recordings</div><a href="#/x/${id}?s=rec"><span class="nd">▶</span>${e.tr.length} moments</a>`:""}
+  </aside></div>`; });
+function ixItem(i){ const [sid,h]=D.items[i]; const s=D.sections[sid]; const isC=s.a!=null;
+  const ctx=isC?`<a class="tm" href="#/src/${s.src}?s=${encodeURIComponent(sid)}">${hms(s.a)}</a> <span class="muted">${esc(trunc(s.t,80))}</span>`:`<a class="tm" href="#/p/${s.src}/${s.p}">p.${s.p}</a> <span class="muted">${esc(trunc(s.t||"",80))}</span>`;
+  return `<div class="ixi"><div class="ixc">${ctx}</div><div class="prose wide">${h}</div></div>`; }
+function topicsFor(e){ const cnt={}; e.it.forEach(i=>{ const sid=D.items[i][0]; (IDX.secOfTopic[sid]||[]).forEach(t=>cnt[t]=(cnt[t]||0)+1); });
+  return Object.entries(cnt).sort((a,b)=>b[1]-a[1]).slice(0,6).map(([t])=>IDX.topic[t]); }
+document.addEventListener("click",ev=>{ const b=ev.target.closest("#recBtn"); if(!b) return; const e=IDX.ent[b.dataset.eid];
+  const by={}; e.tr.forEach(([c,k])=>(by[c]??=[]).push(k));
+  $("#recBox").innerHTML=Object.entries(by).map(([c,ks])=>`<div class="ixg"><h3 class="ixh"><a href="#/tr/${c}">${esc(srcLabel(c))}</a> <span class="muted small">${esc(srcTitle(c))}</span> <span class="faint small">· ${ks.length}</span></h3>${ks.map(k=>{const r=D.transcripts[c][k]; const txt=r[4]?strip(r[4]):r[3];
+    return `<div class="ixi"><div class="ixc"><a class="tm" href="#/t/${c}/${Math.round(r[0])}">${hms(r[0])}</a></div><div class="small">${esc(txt)}</div></div>`}).join("")}</div>`).join("");
+  b.remove(); });
 
 /* =========================================================== sources */
 on(/^\/sources$/,()=>`${crumbs(["Start","#/"],["Classes & PDFs"])}<h1>Classes and PDFs</h1><p class="lede">The sources in their own order. Each class opens as continuous notes; every time links to the transcript at that moment.</p>
@@ -633,6 +777,9 @@ document.addEventListener("click",e=>{ if(e.target.id==="forget"){ localStorage.
 /* =========================================================== search */
 let SI=null;
 function buildSearch(){ SI=[];
+  D.ents.forEach(e=>SI.push({k:"Index",t:e.n+(e.alt?" — "+e.alt:""),h:"#/x/"+e.id,x:fold(e.n+" "+e.alt+" "+e.id),raw:`${e.it.length} statements in the classes and PDFs, ${e.tr.length} moments in the recordings`}));
+  D.guides.forEach(g=>{ SI.push({k:"Vrata guide",t:g.n,h:"#/vrata/"+g.id,x:fold(g.n+" "+g.d+" "+g.w+" "+strip(g.gist)),raw:strip(g.gist)});
+    g.secs.forEach((s,i)=>SI.push({k:"Vrata guide · "+g.n,t:s.t,h:`#/vrata/${g.id}?s=gs${i}`,x:fold(g.n+" "+s.t+" "+strip(s.h)),raw:strip(s.h)})); });
   D.topics.forEach(t=>SI.push({k:"Topic",t:t.n,h:"#/topic/"+t.id,x:fold(t.n+" "+t.o.map(o=>strip(o.a)).join(" ")),raw:t.o.map(o=>strip(o.a)).join(" · ")}));
   Object.values(D.master).forEach(m=>{ const tp=D.topics.find(t=>t.syn.includes(m.n)); SI.push({k:"Course synthesis",t:m.n+" "+m.t,h:tp?"#/topic/"+tp.id:"#/issues",x:fold(m.t+" "+strip(m.h)),raw:strip(m.h)}); });
   Object.entries(D.sections).forEach(([sid,s])=>{ const isC=s.a!=null; SI.push({k:isC?srcLabel(s.src):s.src,t:isC?`${hms(s.a)} · ${s.t}`:`p.${s.p}${s.t?" · "+s.t:""}`,h:isC?`#/src/${s.src}?s=${encodeURIComponent(sid)}`:`#/p/${s.src}/${s.p}`,x:fold(s.t+" "+strip(s.h)),raw:strip(s.h)}); });
@@ -648,7 +795,7 @@ on(/^\/search$/,(q)=>{ const v=q.get("q")||""; hooks.push(()=>{const i=$("#sq");
 function runSearch(v){ if(!SI) buildSearch(); const q=fold(v.trim()); const box=$("#sr"); if(!box) return;
   if(q.length<2){box.innerHTML="";return}
   const terms=q.split(/\s+/); let hits=SI.filter(e=>terms.every(t=>e.x.includes(t)));
-  const rank=e=>({"Topic":0,"Course synthesis":1,"Mantra":3}[e.k]??2); hits.sort((a,b)=>rank(a)-rank(b));
+  const rank=e=>({"Index":0,"Vrata guide":0,"Topic":1,"Course synthesis":2,"Mantra":4}[e.k]??(e.k.startsWith("Vrata guide")?1:3)); hits.sort((a,b)=>rank(a)-rank(b));
   if($("#stx")&&$("#stx").checked) hits=hits.concat(searchTr(terms[0]));
   box.innerHTML=`<p class="muted small">${hits.length} result${hits.length===1?"":"s"}</p>`+hits.slice(0,200).map(e=>`<div class="hit"><span class="k">${esc(e.k)}</span><br><a href="${e.h}">${esc(e.t)}</a><div class="sn">${snippet(e.raw,terms[0])}</div></div>`).join("");
 }

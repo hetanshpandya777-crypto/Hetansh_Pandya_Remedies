@@ -20,6 +20,9 @@ TOOLS = r"C:\Users\hetan\remedies-kb-tools\scripts"
 sys.path.insert(0, TOOLS)
 from topics_data import TOPICS
 from remedy_data import MATRIX, PLANETS, TITHI, NAKSHATRA, YOGA, KARANA, VARA, VRATAS, RULES
+sys.path.insert(0, HERE)
+import vrata_guides, mantra_guide, entities
+RAW = {}  # section id → its markdown, for the index
 
 CLASSES = [("C1", "C01", "Introduction & Pañcāṅga Remedies", "2023-04-23"), ("C2", "C02", "Finding Planets who Need Remedies", "2023-04-30"),
            ("C3", "C03", "Q&A, Rings, Gemstones", "2023-05-07"), ("C4", "C04", "Alchemy of Mantras", "2023-05-14"),
@@ -87,6 +90,7 @@ for cid, fn, title, date in CLASSES:
         body = blk.split("\n", 1)[1] if "\n" in blk else ""
         sid = f"{cid}@{a}"
         sections[sid] = {"src": cid, "a": a, "b": b, "t": t, "h": md(body.strip().rstrip("-").strip(), cid)}
+        RAW[sid] = body.strip().rstrip("-").strip()
         ids.append(sid)
     classes[cid] = {"id": cid, "title": title, "date": date, "head": md(head, cid), "tail": md(tail.strip().lstrip("-").strip(), cid), "secs": ids}
 
@@ -103,8 +107,9 @@ for pid, title, n, date in PDFS:
         if m:
             sid = f"{pid}#{int(m.group(1))}"
             if sid in sections:  # a second block for the same page: append
-                sections[sid]["h"] += md(body.strip()); continue
+                sections[sid]["h"] += md(body.strip()); RAW[sid] += "\n\n" + body.strip(); continue
             sections[sid] = {"src": pid, "p": int(m.group(1)), "t": m.group(2).strip(" *\"") or "", "h": md(body.strip())}
+            RAW[sid] = body.strip()
             pages.append(sid)
         else:
             extra.append({"t": title_l, "h": md(body.strip())})
@@ -191,6 +196,88 @@ ref = {
     "temples": [[a, b, dev(c or ""), dev(linkify(d or ""))] for a, b, c, d in temples],
     "temple_rule": dev(linkify(f"{rule_row[0][2]} {rule_row[0][4]}")) if rule_row else "",
 }
+for row, c in zip(ref["mantras"], mantras):  # [7] = the mantra's kind, from its printed heading (C4 / P-MANTRA structure)
+    row.append(mantra_guide.mtype(c[2]))
+
+# ---------------------------------------------------------------- vrata guides (step by step, cited)
+def inl(text):  # markdown for a table cell: no wrapping <p>
+    h = md(text); return re.sub(r"^<p>(.*)</p>$", r"\1", h.strip(), flags=re.S)
+guides = []
+for g in vrata_guides.GUIDES:
+    head = " ".join([g["name"], g["deity"], g["when"], g["gist"]])
+    body = " ".join(t for _, _, t in g["secs"])
+    guides.append({"id": g["id"], "n": g["name"], "g": g["group"], "d": g["deity"], "w": g["when"], "gist": inl(g["gist"]),
+                   "secs": [{"k": k, "t": t, "h": md(x.strip())} for k, t, x in g["secs"]],
+                   "tbl": g.get("table", ""), "e": entities.match_note(head), "e2": entities.match_note(body)})
+ekadashi_rows = [[inl(x) for x in r] for r in vrata_guides.EKADASHI_LIST]
+
+# ---------------------------------------------------------------- planet-wise mantra guidance
+mg = {"types": [[k, l, md(w)] for k, l, _, w in mantra_guide.TYPES], "general": md(mantra_guide.GENERAL.strip()),
+      "purpose": md(mantra_guide.PURPOSE.strip()), "planet": {p: md(t.strip()) for p, t in mantra_guide.PLANET.items()}}
+
+# ---------------------------------------------------------------- the index: every bullet of every class and PDF page, tagged
+def slide_units(lines):  # a PDF slide's text layer: title, then "•"-separated points → one item per point
+    pts, cur = [], []
+    for l in lines:
+        t = l.lstrip(">").strip()
+        if t in ("•", "o", "▪", "–") or re.match(r"^[•▪]\s", t):
+            if cur: pts.append(" ".join(cur)); cur = []
+            t = re.sub(r"^[•▪]\s*", "", t) if t not in ("•", "o", "▪", "–") else ""
+        if t and t != "(no text layer)" and not t.startswith("[Devanagari line"): cur.append(t)
+    if cur: pts.append(" ".join(cur))
+    if not pts: return []
+    title = pts[0] if len(pts) > 1 and len(pts[0]) < 70 else ""
+    body = pts[1:] if title else pts
+    return [(f"**{title}** — {p}" if title else p) for p in body if len(p) > 3]
+
+def units(body):
+    """Split a section's markdown into index items: top-level bullets (with their sub-lines), paragraphs,
+    table rows (with the header names) and the points of a PDF slide's text layer."""
+    out, cur, hdr = [], [], None
+    def flush():
+        if cur and "".join(cur).strip(): out.append(NL.join(cur).strip())
+        cur.clear()
+    lines = [l for l in body.split(NL) if not l.startswith("[LINK ")]
+    i = 0
+    while i < len(lines):
+        line = lines[i]; i += 1
+        if line.startswith("**Text layer"):
+            flush(); tl = []
+            while i < len(lines) and lines[i].startswith(">"): tl.append(lines[i]); i += 1
+            out.extend(slide_units(tl)); continue
+        if line.startswith("**Visual check"):  # keep only what was transcribed from the page image (Devanagari)
+            flush(); vc = []
+            while i < len(lines) and lines[i].strip() and not lines[i].startswith("**"): vc.append(lines[i]); i += 1
+            if re.search(r"[ऀ-ॿ]", " ".join(vc)): out.append(NL.join(vc))
+            continue
+        if line.startswith("|"):
+            flush(); cells = [c.strip() for c in line.strip().strip("|").split("|")]
+            if all(re.fullmatch(r":?-{2,}:?", c) for c in cells if c): continue
+            if hdr is None: hdr = cells; continue
+            out.append(" · ".join((f"**{h}:** {c}" if h and c else c) for h, c in zip(hdr + [""] * len(cells), cells) if c)); continue
+        hdr = None
+        if re.match(r"^#{1,6}\s", line) or line.strip() in ("---", "***") or not line.strip():
+            flush(); continue
+        if re.match(r"^(?:[-*+]|\d+\.)\s", line):
+            flush()
+        cur.append(line)
+    flush()
+    return out
+NL = chr(10)
+items, ents_it, ents_tr = [], {}, {}
+EIDS = [e[1] for e in entities.E]
+for sid in list(sections):
+    s = sections[sid]; cur = s["src"] if s.get("a") is not None else None
+    for u in units(RAW.get(sid, "")):
+        hits = entities.match_note(u)
+        if not hits: continue
+        items.append([sid, md(u, cur)])
+        for e in hits: ents_it.setdefault(e, []).append(len(items) - 1)
+for cid, rows in transcripts.items():
+    for k, r in enumerate(rows):
+        txt = re.sub(r"<[^>]+>", " ", r[4] or "") or (r[3] if r[2] == "en" else "")
+        for e in entities.match_tr(txt): ents_tr.setdefault(e, []).append([cid, k])
+ents = [{"id": i, "k": k, "n": n, "alt": a, "it": ents_it.get(i, []), "tr": ents_tr.get(i, [])} for k, i, n, a, _, _ in entities.E]
 
 # ---------------------------------------------------------------- pages from the master document
 pages = {"map": mfile("04_course_map.md"), "issues": mfile("11_contradictions.md"), "gaps": mfile("12_gaps.md"),
@@ -199,7 +286,9 @@ pages = {"map": mfile("04_course_map.md"), "issues": mfile("11_contradictions.md
          "audit": md(open(os.path.join(KB, "AUDIT_REPORT.md"), encoding="utf-8").read().split("\n", 1)[1])}
 
 data = {"v": 1, "built": datetime.date.today().isoformat(), "classes": [classes[c[0]] for c in CLASSES], "pdfs": [pdfs[p[0]] for p in PDFS],
-        "sections": sections, "transcripts": transcripts, "master": msecs, "topics": topics, "ref": ref, "pages": pages}
+        "sections": sections, "transcripts": transcripts, "master": msecs, "topics": topics, "ref": ref, "pages": pages,
+        "guides": guides, "gorder": vrata_guides.GROUP_ORDER, "ekadashi": ekadashi_rows, "mg": mg,
+        "ents": ents, "kinds": entities.KINDS, "items": items}
 
 raw = json.dumps(data, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
 gz = gzip.compress(raw, 9)
@@ -211,6 +300,7 @@ ct = AESGCM(key).encrypt(iv, gz, None)
 b64 = lambda b: base64.b64encode(b).decode()
 json.dump({"v": 1, "kdf": "PBKDF2-SHA256", "iter": it, "salt": b64(salt), "iv": b64(iv), "alg": "AES-256-GCM", "zip": "gzip", "built": data["built"], "data": b64(ct)},
           open(os.path.join(REPO, "data.enc.json"), "w"), separators=(",", ":"))
+print(f"guides {len(guides)} · index items {len(items)} · entities {len(ents)} (transcript hits {sum(len(e['tr']) for e in ents)})")
 print(f"sections {len(sections)} · topics {len(topics)} · mantras {len(mantras)} · raw {len(raw)/1e6:.1f} MB · gzip {len(gz)/1e6:.2f} MB · encrypted file written")
 if "--plain" in sys.argv:  # local inspection only; private/ is git-ignored
     open(os.path.join(REPO, "private", "data.json"), "wb").write(raw)
